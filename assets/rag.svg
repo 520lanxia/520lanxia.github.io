@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1192" height="1784" viewBox="-36 -78 1192 1784" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<title id="title">RAG 检索与回答流程</title><desc id="desc">上下文、意图分流、单问直查、追问改写、复合问题拆解、资料范围、多路召回、融合与重排、引用、回答和历史保存。</desc>
+<defs>
+
+<marker id="mb" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="#1e4f9d"/></marker>
+<marker id="mt" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="#06695e"/></marker>
+<marker id="ms" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="#334d69"/></marker>
+<marker id="ma" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="#8b490e"/></marker>
+<marker id="mp" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="#1e4f9d"/></marker>
+<marker id="mr" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 L2 5Z" fill="#334d69"/></marker>
+</defs>
+<!-- 图框 -->
+<rect x="-36" y="-78" width="1192" height="1784" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6" />
+<rect x="-24" y="-66" width="1168" height="1760" rx="5" stroke="#34577f" stroke-width="2.5" fill="#fff"/>
+<path d="M-24 -61 Q-24 -66 -19 -66 H262 v25 l-15 15 H-24 Z" stroke="#284f84" stroke-width="1" stroke-linejoin="round" fill="#284f84" />
+<text x="-5" y="-38" font-size="21" font-weight="700" fill="#ffffff" text-anchor="start">RAG 检索与回答流程</text>
+<!-- 图内结构 -->
+<!-- 问题理解与分组 -->
+<rect x="0" y="9" width="1120" height="570" rx="5" fill="#f6f9ff" stroke="#88acdc" stroke-width="1.6" />
+<rect x="20" y="-5" width="158" height="28" rx="3" fill="#1e4f9d" stroke="none" stroke-width="1.6" />
+<text x="99" y="15" font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">问题理解与分组</text>
+<!-- 召回与重排 -->
+<rect x="0" y="606" width="1120" height="702" rx="5" fill="#f6fcfb" stroke="#6fb9ab" stroke-width="1.6" />
+<rect x="20" y="592" width="122" height="28" rx="3" fill="#06695e" stroke="none" stroke-width="1.6" />
+<text x="81" y="612" font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">召回与重排</text>
+<!-- 证据与回答 -->
+<rect x="0" y="1324" width="1120" height="334" rx="5" fill="#f6f9ff" stroke="#88acdc" stroke-width="1.6" />
+<rect x="20" y="1310" width="122" height="28" rx="3" fill="#1e4f9d" stroke="none" stroke-width="1.6" />
+<text x="81" y="1330" font-size="17" font-weight="600" fill="#ffffff" text-anchor="middle">证据与回答</text>
+<!-- 查询输入 -->
+<g>
+<rect x="364" y="20" width="392" height="52" rx="3" fill="#dceaff" stroke="#558ad3" stroke-width="1.6" />
+<text x="560" y="53" font-size="20" font-weight="700" fill="#1e4f9d" text-anchor="middle">用户提问   ·   POST /query</text>
+</g>
+<g>
+<path d="M40 101 a143 11 0 0 1 286 0 v58 a143 11 0 0 1 -286 0 Z" stroke="#839fbd" stroke-width="1.6" stroke-linejoin="round" fill="#e9f0f8" />
+<path d="M40 101 a143 11 0 0 0 286 0" stroke="#839fbd" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+<text x="183" y="130" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">会话历史</text>
+<text x="183" y="155" font-size="17" font-weight="500" fill="#1c324c" text-anchor="middle">最近 5 轮完整问答</text>
+</g>
+<g>
+<rect x="796" y="95" width="282" height="70" rx="3" fill="#ffffff" stroke="#839fbd" stroke-width="1.6" />
+<text x="937" y="125" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">当前筛选条件</text>
+<text x="937" y="150" font-size="17" font-weight="500" fill="#1c324c" text-anchor="middle">型号 · 文档 · 版本 · 日期</text>
+</g>
+<g>
+<rect x="364" y="104" width="392" height="52" rx="3" fill="#dceaff" stroke="#558ad3" stroke-width="1.6" />
+<text x="560" y="137" font-size="20" font-weight="700" fill="#1e4f9d" text-anchor="middle">构建查询上下文</text>
+</g>
+<path d="M560 72 V104" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M326 130 H364" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M796 130 H756" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="42" y="189" width="282" height="70" rx="3" fill="#ffffff" stroke="#839fbd" stroke-width="1.6" />
+<text x="183" y="219" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">现场照片（可选）</text>
+<text x="183" y="244" font-size="17" font-weight="500" fill="#1c324c" text-anchor="middle">视觉模型提取观察文字</text>
+</g>
+<path d="M324 224 H343 V146 H364" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)" stroke-dasharray="7 5"/>
+<!-- 直答、近期记录与正文检索 -->
+<path d="M560 156 V185" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="355" y="185" width="410" height="66" rx="5" fill="#fff1dc" stroke="#d8a04a" stroke-width="1.6"/>
+<text x="560" y="213" font-size="19" font-weight="700" fill="#8b490e" text-anchor="middle">确认意图与资料范围</text>
+<text x="560" y="238" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">规则优先 · 语义路由 · 模型辅助判断</text>
+</g>
+<path d="M560 251 V275 H140 V300" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="34" y="300" width="212" height="72" rx="5" fill="#fff" stroke="#839fbd" stroke-width="1.6"/>
+<text x="140" y="331" font-size="19" font-weight="700" fill="#334d69" text-anchor="middle">直答或澄清</text>
+<text x="140" y="356" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">闲聊、目录属性、候选确认</text>
+</g>
+<path d="M560 251 V275 H381 V300" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="266" y="300" width="230" height="72" rx="5" fill="#dceaff" stroke="#558ad3" stroke-width="1.6"/>
+<text x="381" y="331" font-size="19" font-weight="700" fill="#1e4f9d" text-anchor="middle">明确单问 · 沿用原问</text>
+<text x="381" y="356" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">范围已知，无需补全语境</text>
+</g>
+<path d="M560 251 V275 H683 V300" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="516" y="300" width="334" height="72" rx="5" fill="#dceaff" stroke="#558ad3" stroke-width="1.6"/>
+<text x="683" y="331" font-size="19" font-weight="700" fill="#1e4f9d" text-anchor="middle">追问或复合问题 · 结构化改写</text>
+<text x="683" y="356" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">补全指代，提取条件与候选子问题</text>
+</g>
+<path d="M560 251 V275 H978 V300" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="870" y="300" width="216" height="72" rx="5" fill="#fff" stroke="#839fbd" stroke-width="1.6"/>
+<text x="978" y="331" font-size="19" font-weight="700" fill="#334d69" text-anchor="middle">近期记录概览</text>
+<text x="978" y="356" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">按日期取工单和故障报告</text>
+</g>
+<path d="M381 372 V409" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M683 372 V409" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="225" y="409" width="670" height="64" rx="5" fill="#dceaff" stroke="#558ad3" stroke-width="1.6"/>
+<text x="560" y="436" font-size="19" font-weight="700" fill="#1e4f9d" text-anchor="middle">校验改写并拆解检索目标</text>
+<text x="560" y="461" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">编号或否定冲突时用原问 · 优先采用合格子问题 · 按规则拆分或保留整句</text>
+</g>
+<path d="M560 473 V500" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="225" y="500" width="670" height="66" rx="5" fill="#e0f5ef" stroke="#4eaa99" stroke-width="1.6"/>
+<text x="560" y="528" font-size="19" font-weight="700" fill="#06695e" text-anchor="middle">按目标和版本分组 · LangGraph Send</text>
+<text x="560" y="553" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">每组确定查询文本、关联编号和可查资料 ID，再并行检索</text>
+</g>
+<!-- 每个检索组的候选生成 -->
+<path d="M560 566 V593 H282 V630" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="22" y="630" width="520" height="315" rx="5" fill="#fff" stroke="#63ac9e" stroke-width="1.6"/>
+<rect x="22" y="630" width="520" height="45" rx="5" fill="#d8f3eb" stroke="#63ac9e" stroke-width="1.6"/>
+<text x="282" y="660" font-size="21" font-weight="700" fill="#095e56" text-anchor="middle">普通检索</text>
+<text x="282" y="710" font-size="18" font-weight="500" fill="#1c324c" text-anchor="middle">本组查询 · 原问、改写问句或子问题</text>
+<text x="282" y="748" font-size="19" font-weight="600" fill="#095e56" text-anchor="middle">BGE-M3 同时编码</text>
+<path d="M282 756 V770 H155 V790" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="40" y="790" width="230" height="58" rx="5" fill="#effaf8" stroke="#63ac9e" stroke-width="1.6"/>
+<text x="155" y="814" font-size="19" font-weight="600" fill="#095e56" text-anchor="middle">稠密向量</text>
+<text x="155" y="837" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">COSINE  ·  Top 5</text>
+<path d="M155 848 V867 H282 V888" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M282 756 V770 H409 V790" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="294" y="790" width="230" height="58" rx="5" fill="#effaf8" stroke="#63ac9e" stroke-width="1.6"/>
+<text x="409" y="814" font-size="19" font-weight="600" fill="#095e56" text-anchor="middle">稀疏向量</text>
+<text x="409" y="837" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">IP  ·  Top 5</text>
+<path d="M409 848 V867 H282 V888" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="62" y="888" width="440" height="44" rx="5" fill="#d8f3eb" stroke="#63ac9e" stroke-width="1.6"/>
+<text x="282" y="917" font-size="19" font-weight="600" fill="#095e56" text-anchor="middle">等权融合  ·  0.5 / 0.5  ·  Top 5</text>
+<path d="M282 945 V968 H560 V992" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M560 566 V593 H838 V630" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="578" y="630" width="520" height="315" rx="5" fill="#fff" stroke="#63ac9e" stroke-width="1.6"/>
+<rect x="578" y="630" width="520" height="45" rx="5" fill="#d8f3eb" stroke="#63ac9e" stroke-width="1.6"/>
+<text x="838" y="660" font-size="21" font-weight="700" fill="#095e56" text-anchor="middle">HyDE 增强检索</text>
+<text x="838" y="710" font-size="18" font-weight="500" fill="#1c324c" text-anchor="middle">本组问题 + 本地模型生成的假设段落</text>
+<text x="838" y="748" font-size="19" font-weight="600" fill="#095e56" text-anchor="middle">BGE-M3 同时编码</text>
+<path d="M838 756 V770 H711 V790" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="596" y="790" width="230" height="58" rx="5" fill="#effaf8" stroke="#63ac9e" stroke-width="1.6"/>
+<text x="711" y="814" font-size="19" font-weight="600" fill="#095e56" text-anchor="middle">稠密向量</text>
+<text x="711" y="837" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">COSINE  ·  Top 5</text>
+<path d="M711 848 V867 H838 V888" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M838 756 V770 H965 V790" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="850" y="790" width="230" height="58" rx="5" fill="#effaf8" stroke="#63ac9e" stroke-width="1.6"/>
+<text x="965" y="814" font-size="19" font-weight="600" fill="#095e56" text-anchor="middle">稀疏向量</text>
+<text x="965" y="837" font-size="16" font-weight="500" fill="#1c324c" text-anchor="middle">IP  ·  Top 5</text>
+<path d="M965 848 V867 H838 V888" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="618" y="888" width="440" height="44" rx="5" fill="#d8f3eb" stroke="#63ac9e" stroke-width="1.6"/>
+<text x="838" y="917" font-size="19" font-weight="600" fill="#095e56" text-anchor="middle">等权融合  ·  0.5 / 0.5  ·  Top 5</text>
+<path d="M838 945 V968 H560 V992" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<rect x="300" y="992" width="520" height="52" rx="5" fill="#e9f0f8" stroke="#839fbd" stroke-width="1.6"/>
+<text x="560" y="1025" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">RRF 排名融合  ·  k = 60  ·  Top 10</text>
+<path d="M560 1044 V1076" stroke="#334d69" stroke-width="2" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="364" y="1076" width="392" height="52" rx="3" fill="#dceaff" stroke="#558ad3" stroke-width="1.6" />
+<text x="560" y="1109" font-size="20" font-weight="700" fill="#1e4f9d" text-anchor="middle">回读原文并核对编号与清单</text>
+</g>
+<g>
+<path d="M45 1073 a138 11 0 0 1 276 0 v58 a138 11 0 0 1 -276 0 Z" stroke="#839fbd" stroke-width="1.6" stroke-linejoin="round" fill="#e9f0f8" />
+<path d="M45 1073 a138 11 0 0 0 276 0" stroke="#839fbd" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+<text x="183" y="1102" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">MinIO</text>
+<text x="183" y="1127" font-size="17" font-weight="500" fill="#1c324c" text-anchor="middle">回读原文切片</text>
+</g>
+<path d="M321 1102 H364" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M560 1128 V1160" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="364" y="1160" width="392" height="52" rx="3" fill="#dceaff" stroke="#558ad3" stroke-width="1.6" />
+<text x="560" y="1193" font-size="20" font-weight="700" fill="#1e4f9d" text-anchor="middle">BGE-Reranker · 用本组问题重排原文</text>
+</g>
+<g>
+<rect x="796" y="1151" width="282" height="70" rx="3" fill="#ffffff" stroke="#839fbd" stroke-width="1.6" />
+<text x="937" y="1181" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">重排服务异常</text>
+<text x="937" y="1206" font-size="17" font-weight="500" fill="#1c324c" text-anchor="middle">按关键词重合筛选</text>
+</g>
+<path d="M756 1186 H796" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)" stroke-dasharray="7 5"/>
+<path d="M937 1221 V1270 H756" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)" stroke-dasharray="7 5"/>
+<path d="M560 1212 V1244" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="364" y="1244" width="392" height="52" rx="3" fill="#dceaff" stroke="#558ad3" stroke-width="1.6" />
+<text x="560" y="1277" font-size="20" font-weight="700" fill="#1e4f9d" text-anchor="middle">最大分差达 0.15 时截断 · 复核发布状态</text>
+</g>
+<path d="M560 1296 V1333" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="275" y="1333" width="570" height="66" rx="3" fill="#dceaff" stroke="#558ad3" stroke-width="1.6" />
+<text x="560" y="1361" font-size="20" font-weight="700" fill="#1e4f9d" text-anchor="middle">跨组汇总与回答上下文构建</text>
+<text x="560" y="1386" font-size="17" font-weight="500" fill="#1c324c" text-anchor="middle">跨组取证 · 原文去重 · 预算控制 · 引用编号</text>
+</g>
+<path d="M560 1399 V1432" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="364" y="1432" width="392" height="52" rx="3" fill="#dceaff" stroke="#558ad3" stroke-width="1.6" />
+<text x="560" y="1465" font-size="20" font-weight="700" fill="#1e4f9d" text-anchor="middle">LLM 流式生成</text>
+</g>
+<g>
+<rect x="796" y="1423" width="282" height="70" rx="3" fill="#ffffff" stroke="#839fbd" stroke-width="1.6" />
+<text x="937" y="1453" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">无可用证据</text>
+<text x="937" y="1478" font-size="17" font-weight="500" fill="#1c324c" text-anchor="middle">返回资料不足提示</text>
+</g>
+<path d="M845 1366 H937 V1423" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="42" y="1423" width="282" height="70" rx="3" fill="#ffffff" stroke="#839fbd" stroke-width="1.6" />
+<text x="183" y="1453" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">生成中断</text>
+<text x="183" y="1478" font-size="17" font-weight="500" fill="#1c324c" text-anchor="middle">补充可核对的原文摘录</text>
+</g>
+<path d="M364 1458 H324" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)" stroke-dasharray="7 5"/>
+<g>
+<rect x="344" y="1524" width="432" height="54" rx="3" fill="#cef1e7" stroke="#369f8f" stroke-width="1.6" />
+<text x="560" y="1558" font-size="20" font-weight="700" fill="#06695e" text-anchor="middle">SSE 输出回答、检索覆盖与引用</text>
+</g>
+<path d="M560 1484 V1524" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M183 1493 V1551 H344" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)" stroke-dasharray="7 5"/>
+<path d="M937 1493 V1551 H776" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<path d="M560 1578 V1602" stroke="#334d69" stroke-width="2.1" stroke-linejoin="round" fill="none" marker-end="url(#ms)"/>
+<g>
+<rect x="364" y="1602" width="392" height="40" rx="3" fill="#e9f0f8" stroke="#839fbd" stroke-width="1.6" />
+<text x="560" y="1629" font-size="20" font-weight="700" fill="#334d69" text-anchor="middle">保存会话历史与本轮引用</text>
+</g>
+</svg>

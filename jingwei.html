@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>晶维智库 · 龚伟的项目作品</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project.css">
+  <script defer src="cases.js"></script>
+  <script defer src="jingwei.js"></script>
+</head>
+<body class="blue" id="top">
+<header class="wrap">
+  <a class="logo" href="./index.html"><img src="assets/mark.svg" alt="">Gong Wei</a>
+  <nav aria-label="项目导航"><a href="./index.html#work">全部项目</a><a class="github" href="research.html">DeepResearch →</a></nav>
+</header>
+<main class="wrap detail">
+  <div class="hero-title">
+    <h1>晶维智库</h1>
+    <p>同一个 E203，在刻蚀机和抛光机上代表不同的故障。晶维智库按型号和版本查找报警表、图纸与工单，让工程师逐条核对回答依据。</p>
+    <small>Python · FastAPI · LangGraph · Milvus · BGE-M3 · RAGAS</small>
+  </div>
+  <section>
+    <h2>问答回放</h2>
+    <p class="note">以下为本地模型在模拟设备资料上的实测记录，仅用于检索评测。点击来源可核对原文。</p>
+    <div class="choices" aria-label="选择案例">
+      <button data-case="Q04">跨文档查故障</button>
+      <button data-case="Q19">同码换设备</button>
+      <button data-case="Q17">对比版本</button>
+      <button data-case="Q05">资料不足</button>
+      <button id="browse">全部 24 题 <span>＋</span></button>
+    </div>
+    <div class="example">
+      <div class="question"><small id="model"></small><p id="previous"></p><h3 id="question" aria-live="polite"></h3></div>
+      <div class="split">
+        <article id="answer"></article>
+        <aside><h4>检索到的原文</h4><div id="sources"></div></aside>
+      </div>
+    </div>
+    <dialog aria-labelledby="library-title">
+      <div><h3 id="library-title">24 道回归题</h3><button id="close" aria-label="关闭">×</button></div>
+      <div id="library"></div>
+    </dialog>
+  </section>
+  <section>
+    <h2>从资料到答案</h2>
+    <div class="columns">
+      <div><h4>资料导入</h4><p>Celery 接收异步任务。MinerU 将 PDF 转成 Markdown，再处理插图、表格与章节边界。按切片标识写入 Milvus，重试时更新同一条记录。</p></div>
+      <div><h4>问题理解</h4><p>结合设备筛选和历史会话识别意图。独立问题直接查，追问补齐对象。复合问题拆成子问题，通过 LangGraph 的 Send 并行检索。</p></div>
+      <div><h4>证据排序</h4><p>普通检索和 HyDE 分别用 BGE-M3 做稠密与稀疏检索。两路结果经 RRF 融合，再用 BGE 重排原文。假设性文档只参与召回。</p></div>
+    </div>
+    <div class="links"><a href="assets/rag.svg" target="_blank" rel="noopener">查看检索流程图 ↗</a><a href="assets/chat.png" target="_blank" rel="noopener">查看问答界面 ↗</a></div>
+  </section>
+  <section>
+    <h2>检索评测与消融实验</h2>
+    <p>3 个设备型号、12 份模拟资料、24 道回归题。完整流程在 20 道有答案题中有 18 道找齐全部证据，另外 4 道资料不足题均拒答。每组运行一轮，结果仅代表这批样本。</p>
+    <div class="scroll" tabindex="0" aria-label="检索和 RAGAS 评测结果，可横向滚动">
+      <table>
+        <thead><tr><th>策略</th><th>Recall@5</th><th>MRR@5</th><th>证据齐全</th><th>忠实度</th><th>相关性</th><th>事实 F1</th></tr></thead>
+        <tbody>
+          <tr><td>完整流程</td><td>94.17%</td><td>0.942</td><td>18/20</td><td>0.572</td><td>0.722</td><td>0.288</td></tr>
+          <tr><td>关闭拆题</td><td>90.83%</td><td>0.967</td><td>17/20</td><td>0.431</td><td>0.756</td><td>0.358</td></tr>
+          <tr><td>仅稀疏</td><td>94.17%</td><td>0.942</td><td>18/20</td><td>0.523</td><td>0.721</td><td>0.257</td></tr>
+          <tr><td>仅稠密</td><td>94.17%</td><td>0.967</td><td>18/20</td><td>0.453</td><td>0.835</td><td>0.200</td></tr>
+          <tr><td>关闭 HyDE</td><td>94.17%</td><td>0.942</td><td>18/20</td><td>0.500</td><td>0.791</td><td>0.332</td></tr>
+          <tr><td>关闭重排</td><td>88.33%</td><td>1.000</td><td>16/20</td><td>0.466</td><td>0.755</td><td>0.283</td></tr>
+          <tr><td>关闭语义路由</td><td>95.83%</td><td>0.942</td><td>18/20</td><td>0.478</td><td>0.853</td><td>0.275</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">快照 f88180f · Qwen3.5:4B · BGE-Reranker-v2-m3 · RAGAS 0.4.3</p>
+    <p>关闭重排后，第一条相关证据的排名更靠前，但找齐证据的问题少了两道。对复合问题，找到一个正确片段仍然可能漏掉部件位置或历史原因。Recall@5 衡量前五条引用覆盖的事实比例，回答本身由右侧三项 RAGAS 指标单独评估。</p>
+  </section>
+</main>
+<footer class="wrap"><a href="./index.html#work">← 返回作品集</a><a href="research.html">DeepResearch →</a></footer>
+</body></html>
