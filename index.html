@@ -3,66 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>龚伟 Gong Wei · AI 应用与后端工程</title>
-  <meta name="description" content="龚伟的开发作品集。进入晶维智库查询设备资料或查看检索评测，体验 DeepResearch 的多智能体研究流程。">
+  <meta name="referrer" content="no-referrer">
+  <title>晶维智库 · 半导体设备运维知识库</title>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="art.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 38%, #eaf3ff, #f9fbff 46%, #fff 78%);
+      color: #122342;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: 100%; text-align: center; padding: 32px 0 8vh; }
+    img { display: block; width: min(96vw, 640px, 84vh); height: auto; margin: auto; }
+    h1 { margin: 12px 0; font-size: clamp(34px, 5vw, 48px); letter-spacing: .04em; }
+    p { margin: 0 0 34px; color: #4c607d; font-size: clamp(16px, 2vw, 19px); letter-spacing: .06em; }
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 28px;
+      min-height: 52px;
+      border-radius: 13px;
+      background: #234fec;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 7px 16px #204deb22;
+    }
+    a:hover { background: #153dd3; }
+    a:focus-visible { outline: 3px solid #122342; outline-offset: 5px; }
+  </style>
 </head>
-<body id="top">
-<header class="wrap">
-  <a class="logo" href="#top"><img src="assets/mark.svg" alt="">Gong Wei</a>
-  <nav aria-label="主导航">
-    <a href="#work">项目</a><a href="#about">关于我</a>
-    <a class="github" href="https://github.com/520lanxia" target="_blank" rel="noopener">GitHub <span>↗</span></a>
-  </nav>
-</header>
-<main>
-  <section class="hero wrap">
-    <div class="landscape" aria-hidden="true"><canvas id="ridge"></canvas></div>
-    <div class="intro">
-      <h1>你好，我是龚伟</h1>
-      <p class="role">AI 应用开发工程师</p>
-      <p>我用 Go 和 Python 做后端开发，<br>现在专注于知识检索与多智能体协作。</p>
-      <a class="button" href="#work">浏览作品 <span>↓</span></a>
-    </div>
-  </section>
-  <section class="wrap" id="work">
-    <h2>精选项目</h2>
-    <div class="pair">
-      <a class="project fab" id="jingwei" href="https://always-aptitude-equity.ngrok-free.dev/chat.html" referrerpolicy="no-referrer">
-        <canvas id="wafer" aria-hidden="true"></canvas>
-        <div class="copy">
-          <span class="type">多模态 RAG</span>
-          <h3>晶维智库</h3>
-          <p>半导体设备运维知识库</p>
-          <span class="action"><span id="openLabel">进入应用</span> <b>↗</b></span>
-        </div>
-      </a>
-      <a class="project research" href="research.html">
-        <canvas id="orbit" aria-hidden="true"></canvas>
-        <div class="copy">
-          <span class="type">Multi-Agent</span>
-          <h3>DeepResearch</h3>
-          <p>多智能体深度研究系统</p>
-          <span class="action">体验研究流程 <b>→</b></span>
-        </div>
-      </a>
-    </div>
-    <div class="entry-note">
-      <span id="accessHint">晶维智库需受邀登录</span>
-      <a href="jingwei.html">公开案例与评测 →</a>
-      <button type="button" id="usePublic" hidden>切回访客入口</button>
-    </div>
-    <script src="entry.js"></script>
-  </section>
-  <section id="about" class="wrap">
-    <h2>关于我</h2>
-    <div>
-      <p>华中科技大学计算机技术硕士，5 年后端研发经验。我在游戏和招聘平台做过服务重构、分布式调度与异步任务处理，曾从零搭建 Go 服务框架。</p>
-      <p>做 AI 应用时，我最关心两个问题。回答能追溯到哪份资料？多步任务中途出错后，能从哪里继续？这两个项目分别记录了我的实践。</p>
-    </div>
-  </section>
-</main>
-<footer class="wrap"><span>© 龚伟 · Gong Wei</span><a href="#top">回到顶部 ↑</a></footer>
-</body></html>
+<body>
+  <main>
+    <img src="assets/silicon.svg" alt="" width="680" height="310">
+    <h1>晶维智库</h1>
+    <p>半导体设备运维知识库</p>
+    <a id="jingwei" href="https://always-aptitude-equity.ngrok-free.dev/chat.html">
+      进入智能问答
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </svg>
+    </a>
+  </main>
+  <script>
+    // 本机书签直达原应用，公开地址始终走访客入口。
+    if (new URLSearchParams(location.search).has("local")) {
+      document.getElementById("jingwei").href = "http://127.0.0.1:18001/chat.html";
+    }
+  </script>
+</body>
+</html>

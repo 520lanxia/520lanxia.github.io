@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" fill="none">
+  <style>
+    .pulse { opacity:0; stroke:#1b69ff; stroke-width:2.7; stroke-linecap:round; stroke-dasharray:13 110; }
+    @media (prefers-reduced-motion:no-preference) {
+      .pulse { animation:signal 5.8s linear infinite; animation-delay:var(--delay); }
+      @keyframes signal {
+        0% { opacity:0; stroke-dashoffset:13 }
+        5% { opacity:1 }
+        23% { opacity:1 }
+        31%,100% { opacity:0; stroke-dashoffset:-100 }
+      }
+      .core { animation:receive 2.9s ease-in-out infinite; }
+      @keyframes receive { 0%,60%,100% { opacity:0 } 79% { opacity:.55 } }
+    }
+  </style>
+  <defs>
+    <linearGradient id="edge"><stop stop-color="#4378ea"/><stop offset=".09" stop-color="#b9f1ff"/><stop offset=".44" stop-color="#5385eb"/><stop offset=".49" stop-color="#99baff"/><stop offset=".51" stop-color="#2652c7"/><stop offset=".92" stop-color="#439aff"/><stop offset="1" stop-color="#2955ca"/></linearGradient>
+    <linearGradient id="glass" x2=".85" y2=".9"><stop stop-color="#8eb2ff"/><stop offset=".42" stop-color="#effaff"/><stop offset=".68" stop-color="#c0dfff"/><stop offset="1" stop-color="#6e97fc"/></linearGradient>
+    <linearGradient id="die" x2=".88" y2=".9"><stop stop-color="#73ecff"/><stop offset=".35" stop-color="#2a8cff"/><stop offset=".66" stop-color="#264edf"/><stop offset="1" stop-color="#172bb1"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#4780ff" stop-opacity=".33"/><stop offset="1" stop-color="#559cff" stop-opacity="0"/></radialGradient>
+    <pattern id="etch" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="10" height="10" rx=".7" stroke="#c3efff" stroke-width=".7"/><path d="M3 2v6h5V2" stroke="#e1fcff" stroke-width=".55"/></pattern>
+    <g id="trace" stroke="currentColor" stroke-width="1.4">
+      <path d="M-72-98v14l20 20v15m-12-49v10l20 20v19m-11-49v8l19 19v22m8-49v49m8-49v49m8-49v49m10-49v49m10-49v49m10-49v49m8-49v49m9-49v49m8 0v-22l19-19v-8m-10 49v-19l20-20v-10m-11 49v-15l20-20v-14"/>
+      <path stroke-width="5" stroke-dasharray="2 7" d="M-72-95H73"/>
+    </g>
+    <g id="slab">
+      <path d="M-130 0v10q0 4 5 7L-6 83q6 3 12 0l119-66q5-3 5-7V0" fill="url(#edge)"/>
+      <path d="M-125-5-6-71q6-3 12 0L125-5q10 5 0 10L6 71q-6 3-12 0L-125 5q-10-5 0-10Z" fill="url(#glass)" stroke="#73a3ff"/>
+      <g transform="matrix(.62 .344 -.62 .344 0 0)">
+        <rect x="-101" y="-101" width="202" height="202" rx="6" stroke="#fff" stroke-width="2"/>
+        <g color="#5185e6"><use href="#trace"/><use href="#trace" transform="rotate(90)"/><use href="#trace" transform="rotate(180)"/><use href="#trace" transform="rotate(270)"/></g>
+        <rect x="-52" y="-52" width="104" height="104" rx="4" fill="url(#die)" stroke="#fff" stroke-width="3"/>
+        <rect x="-49" y="-49" width="98" height="98" fill="url(#etch)"/>
+      </g>
+      <path d="M-126 11-4 79q4 2 8 0l122-68" stroke="#fff" stroke-opacity=".7"/>
+    </g>
+    <g id="leads" stroke="#6596f8">
+      <path d="M-80-35l-75-41h-68l-35-20m158 71-70-38h-50m109 55-58-31h-73l-53 29h-33m220 14-45-25h-45m98 67-53 30h-82l-36 20m231-32-62 35h-66M-81 35l-44 25h-95l-70-39" stroke-width="1"/>
+      <g fill="#548aff"><circle cx="-258" cy="-96" r="3"/><circle cx="-220" cy="-63" r="3"/><circle cx="-198" cy="-21" r="2"/><circle cx="-271" cy="96" r="2"/><circle cx="-168" cy="99" r="3"/><circle cx="-290" cy="21" r="3"/></g>
+    </g>
+  </defs>
+  <ellipse cx="340" cy="210" rx="225" ry="100" fill="url(#halo)"/>
+  <g transform="translate(340 160)">
+    <g opacity=".66"><use href="#leads"/><use href="#leads" transform="scale(-1 1)"/></g>
+    <!-- 沿原线路由外向内流动，终点藏在晶片下方。 -->
+    <g>
+      <path class="pulse" pathLength="100" style="--delay:-5.1s" d="M-258-96l35 20h68l75 41"/>
+      <path class="pulse" pathLength="100" style="--delay:-2.4s" d="M-290 21l70 39h95l44-25"/>
+      <path class="pulse" pathLength="100" style="--delay:-.2s" d="M-271 96l36-20h82l53-30"/>
+      <path class="pulse" pathLength="100" style="--delay:-1.6s" d="M220-63h-50l-70 38"/>
+      <path class="pulse" pathLength="100" style="--delay:-4s" d="M328-10h-33l-53-29h-73l-58 31"/>
+      <path class="pulse" pathLength="100" style="--delay:-3s" d="M271 96l-36-20h-82l-53-30"/>
+    </g>
+    <path d="M-130-75V47M130-75V47M0 0v117" stroke="#629cf9" stroke-dasharray="3 4"/>
+    <use href="#slab" y="42"/>
+    <use href="#slab" y="29"/>
+    <use href="#slab" y="-4" opacity=".84"/>
+    <use href="#slab" y="-55"/>
+    <g transform="matrix(.62 .344 -.62 .344 0 -55)">
+      <rect x="-99" y="-99" width="198" height="198" rx="6" fill="url(#die)" stroke="#edfdff" stroke-width="3"/>
+      <g color="#9cdbff"><use href="#trace"/><use href="#trace" transform="rotate(90)"/><use href="#trace" transform="rotate(180)"/><use href="#trace" transform="rotate(270)"/></g>
+      <rect x="-56" y="-56" width="112" height="112" rx="5" stroke="#abf2ff" stroke-width="2"/>
+      <rect x="-49" y="-49" width="98" height="98" rx="4" fill="url(#glass)" stroke="white" stroke-width="3"/>
+      <path d="M-32-32h26v26h-26zm38 0h26v26H6zM-32 6h26v26h-26zM6 6h26v26H6z" fill="url(#die)"/>
+      <rect class="core" opacity="0" x="-52" y="-52" width="104" height="104" rx="5" stroke="#e8ffff" stroke-width="5"/>
+    </g>
+  </g>
+</svg>
