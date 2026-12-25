@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>龚伟 Gong Wei · AI 应用与后端工程</title>
-  <meta name="description" content="龚伟的开发作品集。探索晶维智库的设备故障证据链与检索评测，体验 DeepResearch 的多智能体研究流程。">
+  <meta name="description" content="龚伟的开发作品集。进入晶维智库查询设备资料或查看检索评测，体验 DeepResearch 的多智能体研究流程。">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="style.css">
   <script defer src="art.js"></script>
@@ -30,13 +30,13 @@
   <section class="wrap" id="work">
     <h2>精选项目</h2>
     <div class="pair">
-      <a class="project fab" href="jingwei.html">
+      <a class="project fab" id="jingwei" href="https://always-aptitude-equity.ngrok-free.dev/chat.html" referrerpolicy="no-referrer">
         <canvas id="wafer" aria-hidden="true"></canvas>
         <div class="copy">
           <span class="type">多模态 RAG</span>
           <h3>晶维智库</h3>
           <p>半导体设备运维知识库</p>
-          <span class="action">查看检索案例 <b>→</b></span>
+          <span class="action"><span id="openLabel">进入应用</span> <b>↗</b></span>
         </div>
       </a>
       <a class="project research" href="research.html">
@@ -49,6 +49,12 @@
         </div>
       </a>
     </div>
+    <div class="entry-note">
+      <span id="accessHint">晶维智库需受邀登录</span>
+      <a href="jingwei.html">公开案例与评测 →</a>
+      <button type="button" id="usePublic" hidden>切回访客入口</button>
+    </div>
+    <script src="entry.js"></script>
   </section>
   <section id="about" class="wrap">
     <h2>关于我</h2>

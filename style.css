@@ -85,3 +85,7 @@ footer{border-top:1px solid var(--rule);color:var(--dim);font-size:14px;padding-
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 
+.entry-note{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:14px;color:var(--dim);margin-top:16px}
+.entry-note a,.entry-note button{font:inherit;color:var(--accent);border:0;background:none;padding:0;cursor:pointer}
+.entry-note a:hover,.entry-note button:hover{text-decoration:underline}
+@media(max-width:760px){.entry-note{font-size:13px;margin-top:12px}}
