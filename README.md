@@ -1,5 +1,5 @@
 # 晶维智库
 
-[进入半导体设备运维知识库](https://520lanxia.github.io/)
+[项目首页](https://520lanxia.github.io/) · [RAG 评测结果](https://520lanxia.github.io/comparison.html)
 
-请使用邀请人提供的访客账号登录。
+在线体验需要访客账号。评测页公开展示模拟设备题集的历史结果，可直接查看消融实验、引用和逐题回答。

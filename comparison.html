@@ -1,0 +1,3346 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>RAG 评测结果 · 晶维智库</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/comparison.css">
+  <script defer src="assets/comparison.js"></script>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="brand" href="./"><img src="assets/mark.svg" width="28" height="28" alt="">晶维智库</a>
+      <a class="back" href="./">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7"/>
+        </svg>
+        返回首页
+      </a>
+    </div>
+  </header>
+  <main>
+<h1>RAG 评测结果</h1><p>3 种模拟设备　·　12 份资料　·　24 道题<span>本地模型与临时索引</span></p>
+<h2>检索表现</h2>
+<div class="stats"><section>证据召回率 @5<b>94.17%</b><small>按题平均事实覆盖比例</small></section><section>首条命中 MRR@5<b>0.942</b><small>首条命中排名的倒数均值</small></section><section>证据齐全 @5<b>18 / 20</b><small>全部标注事实都找到</small></section><section>正确拒答<b>4 / 4</b><small>明确提示资料不足，无误引</small></section></div>
+<aside>基线能找到大部分标注证据。两道复合题 <a href="#Q14">Q14</a> 和 <a href="#Q21">Q21</a> 漏掉了检索目标。证据召回率衡量找到多少依据，不能当作回答准确率。</aside>
+<h2>回答质量　<small>RAGAS 0.4.3 · 20 道有答案题</small></h2><section><div class="bars"><div>忠实度<strong>0.572</strong><progress value="0.572" max="1"></progress></div><div>回答相关性<strong>0.722</strong><progress value="0.722" max="1"></progress></div><div>事实正确性 F1<strong>0.288</strong><progress value="0.288" max="1"></progress></div></div><p>分数范围为 0 至 1。忠实度对照引用，相关性对照问题，事实 F1 对照参考事实。应拒答题单独检查。</p><small>复核示例　<a href="#Q16">Q16</a> 正确回答了“7 天”，参考事实为“七天”，自动裁判给出的事实 F1 为 0。下方保留原始分数。</small></section>
+<details class="group" id="experiments"><summary>消融实验　<small>固定题集，每次关闭一项能力</small></summary><div class="scroll"><table><thead><tr><th>实验</th><th>Recall@5</th><th>MRR@5</th><th>证据齐全</th><th>首字耗时中位数（秒）</th><th>忠实度</th><th>相关性</th><th>事实 F1</th></tr></thead><tbody><tr><td>完整流程</td><td>94.17%</td><td>0.942</td><td>18/20</td><td>1.33</td><td>0.572</td><td>0.722</td><td>0.288</td></tr><tr><td>关闭拆题</td><td>90.83%</td><td>0.967</td><td>17/20</td><td>1.29</td><td>0.431</td><td>0.756</td><td>0.358</td></tr><tr><td>仅稀疏</td><td>94.17%</td><td>0.942</td><td>18/20</td><td>1.29</td><td>0.523</td><td>0.721</td><td>0.257</td></tr><tr><td>仅稠密</td><td>94.17%</td><td>0.967</td><td>18/20</td><td>1.34</td><td>0.453</td><td>0.835</td><td>0.200</td></tr><tr><td>关闭 HyDE</td><td>94.17%</td><td>0.942</td><td>18/20</td><td>0.83</td><td>0.500</td><td>0.791</td><td>0.332</td></tr><tr><td>关闭重排</td><td>88.33%</td><td>1.000</td><td>16/20</td><td>1.31</td><td>0.466</td><td>0.755</td><td>0.283</td></tr><tr><td>关闭语义路由</td><td>95.83%</td><td>0.942</td><td>18/20</td><td>1.36</td><td>0.478</td><td>0.853</td><td>0.275</td></tr></tbody></table></div><p>关闭 HyDE 后最终引用和顺序相同，首字中位时间缩短约 0.50 秒。单次消融会受模型改写波动影响。固定基线分组和候选回放，跳过重排仍有 18 题证据齐全。</p></details><h2 id="questions">逐题复核</h2><nav><select id="variant" aria-label="实验方案"><option value="baseline">完整流程</option><option value="no_split">关闭拆题</option><option value="no_dense">仅稀疏</option><option value="no_sparse">仅稠密</option><option value="no_hyde">关闭 HyDE</option><option value="no_rerank">关闭重排</option><option value="no_semantic">关闭语义路由</option></select><select id="filter" aria-label="题目筛选"><option value="all">全部 24 题</option><option value="missing">证据未找齐</option><option value="refuse">应拒答</option></select><small>展开题目查看改写、分组、引用和完整回答</small></nav><section data-key="Q01" id="Q01"><details><summary><small></small>Q01　ETCH-3000　E203 是什么意思？</summary><p>参考事实　E203 是压力偏差，对应 PT-101。</p><div class="grid"></div></details></section><template id="Q01-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.788 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[3] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3><strong>E203 的定义与关联部件</strong></h3>
+<p>根据《故障代码表》[1]，<strong>E203</strong> 的官方定义为：</p>
+<ul>
+<li><strong>说明</strong>：<strong>压力偏差</strong></li>
+<li><strong>关联部件</strong>：<strong>PT-101</strong></li>
+</ul>
+<blockquote>
+<p>引用 [1]: <code>| 代码 | 说明 | 部件 |</code> &gt; <code>| E203 | 压力偏差 | PT-101 |</code></p>
+</blockquote>
+<h3><strong>历史故障记录与原因分析</strong></h3>
+<p>不同版本的维修工单记录了该代码的历史表现，但需注意<strong>不能将过去的原因直接套用于本次故障</strong>。</p>
+<ul>
+<li>
+<p><strong>三月工单 (2026-03-01)</strong> [2]：</p>
+<ul>
+<li>记录描述：<strong>报表偏移</strong>。</li>
+<li>结论：传感器偏移。</li>
+<li>引用 [2]: <code>E203 历史记录，报表偏移。</code> &gt; <code># 结论</code> &gt; <code>传感器偏移</code></li>
+</ul>
+</li>
+<li>
+<p><strong>六月工单 (2026-06-18)</strong> [3]：</p>
+<ul>
+<li>记录描述：<strong>传感器偏移</strong>。</li>
+<li>引用 [3]: <code># E203</code> &gt; <code># 结论</code> &gt; <code>传感器偏移</code></li>
+</ul>
+</li>
+</ul>
+<h3><strong>部件位置信息</strong></h3>
+<p>根据《设备图纸》[4]，部件 <strong>PT-101</strong> 的位置信息如下：</p>
+<ul>
+<li><strong>位置区域</strong>：<strong>图纸 B-2 区域</strong></li>
+<li>引用 [4]: <code>原文摘录：PT-101 的位置是图纸 B-2 区域。</code></li>
+</ul>
+<h3><strong>总结</strong></h3>
+<ul>
+<li><strong>E203 含义</strong>：压力偏差（部件 PT-101）。</li>
+<li><strong>历史背景</strong>：历史上曾出现“报表偏移”或“传感器偏移”的记录，但每次故障的具体原因需结合现场实际情况确认，不可直接沿用旧例。</li>
+</ul>
+</div></article></template>
+<template id="Q01-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.714 · 相关 0.744 · 事实 0.440</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[3] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>E203 定义与关联部件</h3>
+<p>根据<strong>故障代码表</strong>，E203 的官方定义为：</p>
+<ul>
+<li><strong>说明</strong>：<strong>压力偏差</strong> [1]</li>
+<li><strong>关联部件</strong>：<strong>PT-101</strong> [1]</li>
+</ul>
+<h3>历史记录与原因分析</h3>
+<p>不同时间段的维修工单记录了该代码出现时的具体原因，需区分对待：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">事件日期</th>
+<th style="text-align:left">手册来源</th>
+<th style="text-align:left">记录原因/结论</th>
+<th style="text-align:left">引用编号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>2026-03-01</strong></td>
+<td style="text-align:left">三月工单</td>
+<td style="text-align:left">报表偏移 [2]</td>
+<td style="text-align:left">[2]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2026-06-18</strong></td>
+<td style="text-align:left">六月工单</td>
+<td style="text-align:left">传感器偏移 [1]</td>
+<td style="text-align:left">[1]</td>
+</tr>
+</tbody>
+</table>
+<h3>现场待确认事项</h3>
+<ul>
+<li><strong>部件位置</strong>：根据<strong>设备图纸</strong>，PT-101 位于图纸 B-2 区域 [3]。</li>
+<li><strong>当前状态</strong>：现有资料仅包含历史原因（报表偏移、传感器偏移），未提供本次故障发生时的实时诊断数据或现场观察记录。</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：以上结论严格基于提供的证据编号，不同版本的维修记录反映了不同时间点的故障特征，不可将 2026-03-01 的“报表偏移”直接套用于当前（若存在新故障）的情况。</p>
+</blockquote>
+</div></article></template>
+<template id="Q01-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.714 · 相关 0.743 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[3] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>故障代码定义与关联部件</h3>
+<p>根据 <strong>《故障代码表》</strong>，代码 <strong>E203</strong> 的官方定义为：</p>
+<ul>
+<li><strong>说明</strong>：<strong>压力偏差</strong> [1]</li>
+<li><strong>关联部件</strong>：<strong>PT-101</strong> [1]</li>
+</ul>
+<h3>历史维修记录分析</h3>
+<p>针对 E203 的历史处理记录显示以下情况，但需注意这些是过往案例，不能直接套用于本次故障：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日期</th>
+<th style="text-align:left">事件类型</th>
+<th style="text-align:left">结论/原因</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>2026-06-18</strong></td>
+<td style="text-align:left">维修工单</td>
+<td style="text-align:left"><strong>传感器偏移</strong> [2]</td>
+<td style="text-align:left">《六月工单》</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2026-03-01</strong></td>
+<td style="text-align:left">历史记录</td>
+<td style="text-align:left"><strong>报表偏移</strong> [3]</td>
+<td style="text-align:left">《三月工单》</td>
+</tr>
+</tbody>
+</table>
+<h3>现场待确认事项</h3>
+<ul>
+<li><strong>部件位置确认</strong>：根据 <strong>《设备图纸》</strong>，部件 <strong>PT-101</strong> 位于图纸 <strong>B-2</strong> 区域 [4]。</li>
+<li><strong>当前状态</strong>：资料中未包含本次（本轮）具体的故障现象描述或实时报警原文。若需进一步分析原因，请提供现场观察到的具体数值、报警原文或相关面板型号。</li>
+</ul>
+</div></article></template>
+<template id="Q01-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.700 · 相关 0.751 · 事实 0.170</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[3] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3><strong>E203 定义与关联部件</strong></h3>
+<p>根据《故障代码表》[1]，<strong>E203</strong> 的定义如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">代码</th>
+<th style="text-align:left">说明</th>
+<th style="text-align:left">部件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">E203</td>
+<td style="text-align:left"><strong>压力偏差</strong></td>
+<td style="text-align:left"><strong>PT-101</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>引用来源</strong>：故障代码表.md [1]</li>
+</ul>
+<h3><strong>历史维修记录</strong></h3>
+<p>根据维修工单记录，E203 曾出现过以下情况（注意：此为历史记录，不代表本次故障原因）：</p>
+<ul>
+<li><strong>2026-06-18</strong>：结论为“传感器偏移” [2]。</li>
+<li><strong>2026-03-01</strong>：记录为&quot;E203 历史记录，报表偏移” [3]。</li>
+</ul>
+<h3><strong>部件位置信息</strong></h3>
+<p>根据《设备图纸》[4]，部件 <strong>PT-101</strong> 的位置在图纸 B-2 区域。</p>
+<ul>
+<li><strong>引用来源</strong>：设备图纸.md [4]</li>
+</ul>
+<hr />
+<p><strong>结论总结</strong>：E203 指代 <strong>PT-101</strong> 的<strong>压力偏差</strong>。历史数据显示该问题曾表现为“传感器偏移”或“报表偏移”，但具体原因需结合当前现场情况确认，不可直接套用历史记录。</p>
+</div></article></template>
+<template id="Q01-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.000 · 相关 0.759 · 事实 0.440</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[3] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3><strong>E203 定义与关联部件</strong></h3>
+<p>根据《故障代码表》[1]，<strong>E203</strong> 的定义为：</p>
+<ul>
+<li><strong>说明</strong>：<strong>压力偏差</strong></li>
+<li><strong>关联部件</strong>：<strong>PT-101</strong></li>
+</ul>
+<blockquote>
+<p>[1] 《故障代码表.md》原文摘录：| 代码 | 说明 | 部件 | ... | E203 | 压力偏差 | PT-101 |</p>
+</blockquote>
+<h3><strong>历史维修记录</strong></h3>
+<p>根据工单记录，E203 曾出现过两次，具体原因如下：</p>
+<ul>
+<li><strong>2026-03-01</strong>（三月工单）：故障原因为<strong>报表偏移</strong> [2]。
+<blockquote>
+<p>[2] 《三月工单.md》原文摘录：&quot;E203 历史记录，报表偏移。”</p>
+</blockquote>
+</li>
+<li><strong>2026-06-18</strong>（六月工单）：故障原因为<strong>传感器偏移</strong> [3]。
+<blockquote>
+<p>[3] 《六月工单.md》原文摘录：&quot;# E203 # 结论 传感器偏移”</p>
+</blockquote>
+</li>
+</ul>
+<h3><strong>部件位置信息</strong></h3>
+<p>根据《设备图纸》，部件 <strong>PT-101</strong> 的位置位于图纸 <strong>B-2</strong> 区域 [4]。</p>
+<blockquote>
+<p>[4] 《设备图纸.md》原文摘录：&quot;PT-101 的位置是图纸 B-2 区域。”</p>
+</blockquote>
+</div></article></template>
+<template id="Q01-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.600 · 相关 0.964 · 事实 0.330</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><details><summary>[2] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[3] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备中，<strong>E203</strong> 的含义如下：</p>
+<ul>
+<li><strong>定义（手册依据）</strong>：<strong>压力偏差</strong>。该报警关联的部件是 <strong>PT-101</strong> [1]。</li>
+<li><strong>历史记录</strong>：
+<ul>
+<li>2026-03-01：记录为“报表偏移” [2]。</li>
+<li>2026-06-18：结论为“传感器偏移” [3]。</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：以上信息仅基于历史工单和故障代码表，不代表当前设备的实时状态或本次故障的具体原因。</p>
+</div></article></template>
+<template id="Q01-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.800 · 相关 0.804 · 事实 0.570</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[3] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>定义与部件关联</h3>
+<p>根据<strong>故障代码表</strong>，E203 的定义为<strong>压力偏差</strong>，关联部件为 <strong>PT-101</strong>。</p>
+<ul>
+<li>引用：| 代码 | 说明 | 部件 |
+<ul>
+<li>E203 | 压力偏差 | PT-101 | [3]</li>
+</ul>
+</li>
+</ul>
+<h3>历史记录与原因分析</h3>
+<p>根据维修工单记录，E203 曾导致以下具体问题：</p>
+<ul>
+<li><strong>2026-03-01</strong>：故障结论为<strong>报表偏移</strong>。[2]</li>
+<li><strong>2026-06-18</strong>：故障结论为<strong>传感器偏移</strong>。[1]</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：以上仅为历史原因，本次故障的具体原因需结合当前现场情况确认，不可直接套用过去记录。</p>
+</blockquote>
+<h3>部件位置信息</h3>
+<p>根据<strong>设备图纸</strong>，部件 PT-101 的位置位于图纸 B-2 区域。</p>
+<ul>
+<li>引用：PT-101 的位置是图纸 B-2 区域。[4]</li>
+</ul>
+</div></article></template>
+<section data-key="Q02" id="Q02"><details><summary><small></small>Q02　ETCH-3000　E203 上次是什么原因？</summary><p>参考事实　六月工单结论为传感器偏移。</p><div class="grid"></div></details></section><template id="Q02-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.768 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次（2026-06-18）的原因是：传感器偏移</strong>。</p>
+<p>具体依据如下：</p>
+<ul>
+<li><strong>故障代码定义</strong>：E203 对应“压力偏差”，关联部件为 <strong>PT-101</strong> [1]。</li>
+<li><strong>历史记录</strong>：在 2026-06-18 的维修工单中，针对 E203 事件的结论明确记录为&quot;<strong>传感器偏移</strong>&quot; [2]。</li>
+</ul>
+<p><strong>结论</strong>：上次 E203 故障的直接原因是传感器偏移。</p>
+</div></article></template>
+<template id="Q02-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.768 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次（2026-06-18）的原因是：传感器偏移</strong>。</p>
+<ul>
+<li><strong>结论</strong>：传感器偏移 [1]</li>
+<li><strong>依据来源</strong>：六月工单（维修工单），事件日期 2026-06-18 [1]</li>
+<li><strong>部件关联</strong>：故障代码 E203 对应部件 PT-101（压力偏差）[1]</li>
+</ul>
+<p><strong>注意</strong>：本次故障的具体原因需结合当前现场情况确认，不可直接套用上次“传感器偏移”的结论。</p>
+</div></article></template>
+<template id="Q02-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.600 · 相关 0.768 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次（2026-06-18）的原因是：传感器偏移</strong>。</p>
+<ul>
+<li><strong>结论</strong>：传感器偏移 [1]</li>
+<li><strong>依据来源</strong>：六月工单（维修工单），事件日期：2026-06-18 [1]</li>
+<li><strong>部件关联</strong>：故障代码 E203 对应部件为 PT-101（压力偏差）[2]</li>
+</ul>
+<p><strong>注意</strong>：本次故障的具体原因需结合当前现场情况确认，不能直接套用上次“传感器偏移”的历史记录。</p>
+</div></article></template>
+<template id="Q02-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.768 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次（2026-06-18）的原因是：传感器偏移</strong>。</p>
+<ul>
+<li><strong>结论</strong>：传感器偏移 [1]</li>
+<li><strong>依据来源</strong>：六月工单（维修工单），事件日期：2026-06-18 [1]</li>
+<li><strong>部件关联</strong>：故障代码 E203 对应部件 PT-101（压力偏差）[2]</li>
+</ul>
+<p><strong>注意</strong>：本次故障的具体原因需结合当前现场情况确认，不能直接套用上次“传感器偏移”的结论。</p>
+</div></article></template>
+<template id="Q02-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.755 · 事实 0.670</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次（2026-06-18）的原因是：传感器偏移</strong>。</p>
+<ul>
+<li><strong>故障代码定义</strong>：E203 表示“压力偏差”，关联部件为 PT-101 [1]。</li>
+<li><strong>历史记录</strong>：在 2026-06-18 的维修工单中，针对 E203 事件的结论明确记录为“传感器偏移” [1]。</li>
+</ul>
+<p><strong>注意</strong>：本次故障的具体原因需结合当前现场情况确认，不能直接套用上次的原因。</p>
+</div></article></template>
+<template id="Q02-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.400 · 相关 0.000 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次（2026-06-18）的原因是：传感器偏移</strong>。</p>
+<ul>
+<li><strong>故障代码定义</strong>：E203 表示“压力偏差”，关联部件为 PT-101 [1]。</li>
+<li><strong>历史记录</strong>：在 2026-06-18 的维修工单中，记录结论为“传感器偏移” [1]。</li>
+<li><strong>部件位置</strong>：PT-101 位于设备图纸 B-2 区域 [1]。</li>
+</ul>
+<p><strong>注意</strong>：本次故障的具体原因需结合当前现场情况确认，不能直接套用上次的原因。</p>
+</div></article></template>
+<template id="Q02-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.768 · 事实 0.330</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次（2026-06-18）的原因是：传感器偏移</strong>。</p>
+<ul>
+<li><strong>结论</strong>：传感器偏移 [1]</li>
+<li><strong>依据来源</strong>：六月工单（维修工单），事件日期 2026-06-18 [1]</li>
+<li><strong>部件关联</strong>：故障代码 E203 对应部件 PT-101（压力偏差）[1]</li>
+</ul>
+<p><strong>注意</strong>：本次故障的具体原因需结合当前现场情况确认，不能直接套用上次“传感器偏移”的结论。</p>
+</div></article></template>
+<section data-key="Q03" id="Q03"><details><summary><small></small>Q03　ETCH-3000　E203 是什么意思？部件在哪里？</summary><p>参考事实　E203 是压力偏差，对应 PT-101。PT-101 在 B-2 区域。</p><div class="grid"></div></details></section><template id="Q03-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　2 组检索<p>忠实 1.000 · 相关 0.771 · 事实 0.730</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>E203 的含义与部件位置</h3>
+<h4>1. E203 的定义</h4>
+<p>根据<strong>故障代码表</strong>，E203 表示<strong>压力偏差</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[4] <code>| 代码 | 说明 | 部件 |</code> -&gt; <code>| E203 | 压力偏差 | PT-101 |</code></li>
+</ul>
+<h4>2. 涉及部件位置</h4>
+<p>根据<strong>设备图纸</strong>，部件 <strong>PT-101</strong> 位于图纸的 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[2] <code>PT-101 的位置是图纸 B-2 区域。</code></li>
+</ul>
+<h4>3. 历史记录与现场待确认事项</h4>
+<ul>
+<li><strong>历史原因</strong>：根据<strong>三月工单</strong>，E203 曾记录为“传感器偏移”或“报表偏移”。
+<ul>
+<li><strong>引用</strong>：[1] <code>事件日期：2026-06-18</code> (结论：传感器偏移)；[3] <code>E203 历史记录，报表偏移。</code></li>
+</ul>
+</li>
+<li><strong>现场待确认事项</strong>：
+<ul>
+<li>三月工单（2026-03-01）与六月工单（2026-06-18）均指向“传感器偏移”或“报表偏移”，但具体是传感器硬件偏差还是数据报表计算偏差，需结合当前现场实际测量数据进行确认。</li>
+<li>不能直接将过去的“传感器偏移”原因套用到本次故障，必须依据本轮证据中的最新状态判断。</li>
+</ul>
+</li>
+</ul>
+<p><strong>总结</strong>：E203 指<strong>压力偏差</strong>，部件为 <strong>PT-101</strong>，位于图纸 <strong>B-2 区域</strong>。</p>
+</div></article></template>
+<template id="Q03-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.833 · 相关 0.904 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思？部件在哪里？ PT-101　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><div class="answer"><h3>E203 故障代码含义与部件位置</h3>
+<p>根据 <strong>ETCH-3000</strong> 设备的资料，针对您的问题回答如下：</p>
+<h4>1. E203 的含义</h4>
+<ul>
+<li><strong>定义</strong>：<strong>压力偏差</strong> [1]。</li>
+<li><strong>依据</strong>：来自《故障代码表.md》的原始数据记录。</li>
+</ul>
+<h4>2. 相关部件位置</h4>
+<ul>
+<li><strong>部件名称</strong>：<strong>PT-101</strong> [1]。</li>
+<li><strong>物理位置</strong>：位于设备图纸 <strong>B-2 区域</strong> [2]。</li>
+<li><strong>依据</strong>：
+<ul>
+<li>《故障代码表.md》明确列出 E203 对应部件为 PT-101。</li>
+<li>《设备图纸.md》指出 PT-101 的位置在 B-2 区域。</li>
+</ul>
+</li>
+</ul>
+<h4>资料引用列表</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">序号</th>
+<th style="text-align:left">来源文件</th>
+<th style="text-align:left">引用内容摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">[1]</td>
+<td style="text-align:left">故障代码表.md</td>
+<td style="text-align:left">E203 = 压力偏差，部件 = PT-101</td>
+</tr>
+<tr>
+<td style="text-align:left">[2]</td>
+<td style="text-align:left">设备图纸.md</td>
+<td style="text-align:left">PT-101 位置 = 图纸 B-2 区域</td>
+</tr>
+</tbody>
+</table>
+</div></article></template>
+<template id="Q03-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　2 组检索<p>忠实 1.000 · 相关 0.770 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>E203 的含义与部件位置</h3>
+<h4>1. E203 的定义</h4>
+<p>根据<strong>故障代码表</strong>，E203 表示 <strong>压力偏差</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[4] <code>| 代码 | 说明 | 部件 |</code> -&gt; <code>| E203 | 压力偏差 | PT-101 |</code></li>
+</ul>
+<h4>2. 涉及部件</h4>
+<p>故障关联的部件是 <strong>PT-101</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[4] <code>| E203 | 压力偏差 | PT-101 |</code></li>
+</ul>
+<h4>3. 部件位置</h4>
+<p>部件 <strong>PT-101</strong> 位于设备图纸的 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[2] <code>PT-101 的位置是图纸 B-2 区域。</code></li>
+</ul>
+<h4>4. 历史记录与现场待确认事项</h4>
+<ul>
+<li><strong>历史原因</strong>：根据<strong>三月工单</strong>（2026-03-01），E203 曾记录为“报表偏移”。
+<ul>
+<li><em>注意</em>：此为历史数据，不能直接套用于本次故障。</li>
+<li><strong>引用</strong>：[3] <code>E203 历史记录，报表偏移。</code></li>
+</ul>
+</li>
+<li><strong>最新结论</strong>：根据<strong>六月工单</strong>（2026-06-18），E203 的结论为“传感器偏移”。
+<ul>
+<li><strong>引用</strong>：[1] <code># E203</code> -&gt; <code># 结论</code> -&gt; <code>传感器偏移</code></li>
+</ul>
+</li>
+</ul>
+<h3>总结</h3>
+<ul>
+<li><strong>故障代码</strong>：E203</li>
+<li><strong>含义</strong>：压力偏差（当前最新结论指向传感器偏移）</li>
+<li><strong>部件</strong>：PT-101</li>
+<li><strong>位置</strong>：设备图纸 B-2 区域</li>
+</ul>
+</div></article></template>
+<template id="Q03-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.200 · 相关 0.902 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203故障码对应的部件位号是什么？</p><ol><li>E203故障码对应的部件位号是什么？ PT-101　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[2] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>E203 故障码定义与部件位置</h3>
+<p>根据 <strong>ETCH-3000</strong> 设备资料，E203 的具体含义及部件位置如下：</p>
+<ul>
+<li><strong>故障含义</strong>：<strong>压力偏差</strong> [1]</li>
+<li><strong>对应部件</strong>：<strong>PT-101</strong> [1]</li>
+<li><strong>部件位置</strong>：图纸 <strong>B-2</strong> 区域 [2]</li>
+</ul>
+<h4>引用来源</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">内容类型</th>
+<th style="text-align:left">来源文件</th>
+<th style="text-align:left">证据编号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>故障代码表定义</strong></td>
+<td style="text-align:left"><code>故障代码表.md</code> (ETCH-3000)</td>
+<td style="text-align:left">[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>部件位置图纸</strong></td>
+<td style="text-align:left"><code>设备图纸.md</code> (ETCH-3000)</td>
+<td style="text-align:left">[2]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：以上信息仅基于当前提供的证据。若需进一步确认现场状态或操作，请提供面板型号、标签照片或报警原文。</p>
+</blockquote>
+</div></article></template>
+<template id="Q03-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　2 组检索<p>忠实 0.800 · 相关 0.746 · 事实 0.570</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>E203 的含义与部件位置</h3>
+<h4>1. E203 的定义</h4>
+<p>根据<strong>故障代码表</strong>，E203 表示 <strong>压力偏差</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[4] <code>| 代码 | 说明 | 部件 |</code> -&gt; <code>| E203 | 压力偏差 | PT-101 |</code></li>
+</ul>
+<h4>2. 涉及部件位置</h4>
+<p>根据<strong>设备图纸</strong>，相关部件 <strong>PT-101</strong> 位于 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[2] <code>PT-101 的位置是图纸 B-2 区域。</code></li>
+</ul>
+<h4>3. 历史记录与现场待确认事项</h4>
+<ul>
+<li><strong>历史原因</strong>：根据<strong>三月工单</strong>，E203 曾记录为“传感器偏移”（报表偏移）。
+<ul>
+<li><strong>引用</strong>：[3] <code>E203 历史记录，报表偏移。</code></li>
+</ul>
+</li>
+<li><strong>最新结论</strong>：根据<strong>六月工单</strong>（2026-06-18），E203 的结论为“传感器偏移”。
+<ul>
+<li><strong>引用</strong>：[1] <code># E203</code> -&gt; <code># 结论</code> -&gt; <code>传感器偏移</code></li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：历史原因（三月工单）与本次故障（六月工单）均指向“传感器偏移”，但具体数值或当前状态需结合现场实际测量确认，不可仅凭历史记录推断。</p>
+</blockquote>
+</div></article></template>
+<template id="Q03-no_rerank" data-tag="证据未找齐"><article><b>关闭重排</b>　召回 50%　1 组检索<p>忠实 0.400 · 相关 0.775 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203故障码的含义是什么？</p><ol><li>E203故障码的含义是什么？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><details><summary>[2] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[3] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><h3>E203 故障码含义与部件位置</h3>
+<p><strong>1. 故障码定义</strong></p>
+<ul>
+<li><strong>代码</strong>：E203</li>
+<li><strong>说明</strong>：<strong>压力偏差</strong> [1]</li>
+<li><strong>引用来源</strong>：《故障代码表.md》（ETCH-3000）[1]</li>
+</ul>
+<p><strong>2. 涉及部件</strong></p>
+<ul>
+<li><strong>部件名称</strong>：<strong>PT-101</strong></li>
+<li><strong>部件位置</strong>：图纸 B-2 区域 [1]</li>
+<li><strong>引用来源</strong>：《设备图纸.md》（ETCH-3000）[1]</li>
+</ul>
+<p><strong>3. 历史记录与结论</strong></p>
+<ul>
+<li><strong>三月工单 (2026-03-01)</strong>：记录为“报表偏移” [2]。</li>
+<li><strong>六月工单 (2026-06-18)</strong>：记录为“传感器偏移”，事件日期为 2026-06-18 [3]。</li>
+</ul>
+<p><strong>4. 待确认事项</strong></p>
+<ul>
+<li>当前现场是否已执行校准或更换操作？</li>
+<li>压力偏差的具体数值范围是多少？</li>
+</ul>
+</div></article></template>
+<template id="Q03-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　2 组检索<p>忠实 0.714 · 相关 0.744 · 事实 0.600</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>E203 的含义与部件位置</h3>
+<h4>1. E203 的定义</h4>
+<p>根据<strong>故障代码表</strong>，E203 表示<strong>压力偏差</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[4] <code>| 代码 | 说明 | 部件 |</code> -&gt; <code>| E203 | 压力偏差 | PT-101 |</code></li>
+</ul>
+<h4>2. 相关历史记录</h4>
+<ul>
+<li><strong>三月工单 (2026-03-01)</strong>：记录为&quot;E203 历史记录，报表偏移”。
+<ul>
+<li><strong>引用</strong>：[3] <code>E203 历史记录，报表偏移。</code></li>
+</ul>
+</li>
+<li><strong>六月工单 (2026-06-18)</strong>：结论为“传感器偏移”。
+<ul>
+<li><strong>引用</strong>：[1] <code># E203</code> -&gt; <code># 结论</code> -&gt; <code>传感器偏移</code></li>
+</ul>
+</li>
+</ul>
+<h4>3. 部件位置</h4>
+<p>根据<strong>设备图纸</strong>，部件 PT-101 位于图纸 B-2 区域。</p>
+<ul>
+<li><strong>引用</strong>：[2] <code>PT-101 的位置是图纸 B-2 区域。</code></li>
+</ul>
+<hr />
+<h3>总结结论</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">问题</th>
+<th style="text-align:left">答案来源</th>
+<th style="text-align:left">具体内容</th>
+<th style="text-align:left">引用编号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>E203 是什么意思</strong></td>
+<td style="text-align:left">故障代码表</td>
+<td style="text-align:left"><strong>压力偏差</strong></td>
+<td style="text-align:left">[4]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>部件在哪里</strong></td>
+<td style="text-align:left">设备图纸</td>
+<td style="text-align:left"><strong>图纸 B-2 区域</strong> (PT-101)</td>
+<td style="text-align:left">[2]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：历史工单（三月、六月）显示该问题曾出现“报表偏移”或“传感器偏移”，但本次故障的具体原因需结合当前现场情况确认，不可直接套用过去记录。</p>
+</blockquote>
+</div></article></template>
+<section data-key="Q04" id="Q04"><details><summary><small></small>Q04　ETCH-3000　E203 是什么意思？部件在哪里？上次是什么原因？</summary><p>参考事实　E203 是压力偏差，对应 PT-101。PT-101 在 B-2 区域。六月工单结论为传感器偏移。</p><div class="grid"></div></details></section><template id="Q04-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　3 组检索<p>忠实 0.600 · 相关 0.810 · 事实 0.570</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？上次是什么原因？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li><li>E203 上次是什么原因　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>1. E203 是什么意思？</h3>
+<p>根据<strong>故障代码表</strong>，E203 定义为 <strong>压力偏差</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[4] <code>| 代码 | 说明 | 部件 |</code> -&gt; <code>| E203 | 压力偏差 | PT-101 |</code></li>
+</ul>
+<h3>2. 部件在哪里？</h3>
+<p>根据<strong>设备图纸</strong>，部件 <strong>PT-101</strong> 位于图纸的 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[2] <code>PT-101 的位置是图纸 B-2 区域。</code></li>
+</ul>
+<h3>3. 上次是什么原因？</h3>
+<p>本次故障（基于当前工单记录）的原因是 <strong>传感器偏移</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[1] <code>事件日期：2026-06-18</code> -&gt; <code># E203</code> -&gt; <code># 结论</code> -&gt; <code>传感器偏移</code></li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：三月工单（2026-03-01）记录的历史原因仅为“报表偏移”，但当前最新工单（2026-06-18）明确将本次故障结论定为“传感器偏移”。因此，本次故障的直接原因是传感器偏移。</p>
+</blockquote>
+</div></article></template>
+<template id="Q04-no_split" data-tag="证据未找齐"><article><b>关闭拆题</b>　召回 33%　1 组检索<p>忠实 0.125 · 相关 0.000 · 事实 0.550</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？上次是什么原因？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思？部件在哪里？上次是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><h3>故障代码含义与部件位置</h3>
+<ul>
+<li><strong>E203 定义</strong>：根据《故障代码表》[1]，E203 表示 <strong>压力偏差</strong>。</li>
+<li><strong>对应部件</strong>：该代码关联的部件是 <strong>PT-101</strong>。</li>
+<li><strong>部件位置</strong>：根据《设备图纸》[1]，PT-101 位于图纸 <strong>B-2</strong> 区域。</li>
+</ul>
+<h3>上次故障原因</h3>
+<ul>
+<li><strong>历史结论</strong>：根据 2026-06-18 的维修工单 [1]，E203 的上次原因是 <strong>传感器偏移</strong>。</li>
+<li><strong>注意</strong>：本次故障的具体原因需结合当前现场数据确认，不能直接套用上次“传感器偏移”的结论。</li>
+</ul>
+<h3>资料不足项</h3>
+<ul>
+<li><strong>当前具体原因</strong>：本轮提供的证据中仅包含一次历史维修记录（2026-06-18），未提供本次故障发生时的实时日志或最新工单。因此，<strong>无法确认本次 E203 的具体成因</strong>。</li>
+</ul>
+</div></article></template>
+<template id="Q04-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　3 组检索<p>忠实 0.857 · 相关 0.000 · 事实 0.290</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？上次是什么原因？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li><li>E203 上次是什么原因　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3><strong>E203 的含义</strong></h3>
+<p>根据《故障代码表》[1]，<strong>E203</strong> 代表 <strong>压力偏差</strong>。该故障关联的部件是 <strong>PT-101</strong>。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">代码</th>
+<th style="text-align:left">说明</th>
+<th style="text-align:left">部件</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">E203</td>
+<td style="text-align:left">压力偏差</td>
+<td style="text-align:left">PT-101</td>
+<td style="text-align:left">[4]</td>
+</tr>
+</tbody>
+</table>
+<h3><strong>部件位置</strong></h3>
+<p>根据《设备图纸》[2]，部件 <strong>PT-101</strong> 位于图纸的 <strong>B-2 区域</strong>。</p>
+<h3><strong>上次故障原因</strong></h3>
+<p>关于“上次是什么原因”，现有资料仅记录了历史事件的具体结论，未提供根本原因分析：</p>
+<ul>
+<li><strong>三月工单记录</strong> [3]：显示 2026-03-01 发生 E203 时，结论为 <strong>报表偏移</strong>。</li>
+<li><strong>六月工单记录</strong> [1]：显示 2026-06-18 发生 E203 时，结论为 <strong>传感器偏移</strong>。</li>
+</ul>
+<p><strong>注意</strong>：资料中未包含导致该故障的具体物理原因（如气体泄漏、阀门卡滞等），仅记录了当时的诊断结论。</p>
+</div></article></template>
+<template id="Q04-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　3 组检索<p>忠实 0.500 · 相关 0.805 · 事实 0.750</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？上次是什么原因？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li><li>E203 上次是什么原因　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>1. E203 是什么意思？</h3>
+<p>根据<strong>故障代码表</strong>，E203 定义为<strong>压力偏差</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[4] <code>| 代码 | 说明 | 部件 |</code> -&gt; <code>| E203 | 压力偏差 | PT-101 |</code></li>
+</ul>
+<h3>2. 部件在哪里？</h3>
+<p>根据<strong>设备图纸</strong>，部件 <strong>PT-101</strong> 位于图纸的 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[2] <code>PT-101 的位置是图纸 B-2 区域。</code></li>
+</ul>
+<h3>3. 上次是什么原因？</h3>
+<p>本次故障（基于当前工单记录）的原因确认为<strong>传感器偏移</strong>。</p>
+<ul>
+<li><strong>引用</strong>：[1] <code>事件日期：2026-06-18</code> -&gt; <code># E203</code> -&gt; <code># 结论</code> -&gt; <code>传感器偏移</code></li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：三月工单（2026-03-01）记录的历史原因仅为“报表偏移”，但本次（六月）的明确结论为“传感器偏移”。两者不能混用，本次故障应依据最新的六月工单结论。</p>
+</blockquote>
+</div></article></template>
+<template id="Q04-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　3 组检索<p>忠实 0.500 · 相关 0.800 · 事实 0.670</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？上次是什么原因？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li><li>E203 上次是什么原因　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>E203 的含义与部件位置</h3>
+<ul>
+<li><strong>E203 定义</strong>：根据《故障代码表》[4]，E203 代表 <strong>压力偏差</strong>。</li>
+<li><strong>对应部件</strong>：该报警关联的部件是 <strong>PT-101</strong>。</li>
+<li><strong>部件位置</strong>：在《设备图纸》中，PT-101 位于 <strong>B-2 区域</strong> [2]。</li>
+</ul>
+<h3>上次故障原因</h3>
+<ul>
+<li><strong>本次（2026-06-18）原因</strong>：根据《六月工单》[1]，E203 的结论为 <strong>传感器偏移</strong>。</li>
+<li><strong>历史（2026-03-01）原因</strong>：根据《三月工单》[3]，当时的记录显示为 <strong>报表偏移</strong>。</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：本次故障（2026-06-18）确认为“传感器偏移”，不能直接套用 2026-03-01 的“报表偏移”原因。</p>
+</blockquote>
+</div></article></template>
+<template id="Q04-no_rerank" data-tag="证据未找齐"><article><b>关闭重排</b>　召回 33%　1 组检索<p>忠实 0.200 · 相关 0.809 · 事实 0.750</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203故障码的含义是什么？</p><ol><li>E203故障码的含义是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><h3>E203 故障码含义与部件位置</h3>
+<ul>
+<li><strong>故障定义</strong>：根据《故障代码表》[1]，<strong>E203</strong> 代表 <strong>压力偏差</strong>。</li>
+<li><strong>涉及部件</strong>：该故障关联的部件是 <strong>PT-101</strong>。</li>
+<li><strong>部件位置</strong>：根据《设备图纸》[1]，<strong>PT-101</strong> 位于图纸 <strong>B-2</strong> 区域。</li>
+</ul>
+<h3>上次故障原因</h3>
+<ul>
+<li><strong>历史记录</strong>：根据 2026-06-18 的维修工单 [1]，E203 故障的结论为 <strong>传感器偏移</strong>。
+<ul>
+<li><em>注：此为最近一次记录的原因，非本次故障的预设原因。</em></li>
+</ul>
+</li>
+</ul>
+<h3>待确认事项</h3>
+<ul>
+<li>当前资料中未包含本次（本轮）故障的具体发生时间或现场观察记录，无法判断是否为重复故障或新发问题。</li>
+</ul>
+</div></article></template>
+<template id="Q04-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　3 组检索<p>忠实 0.571 · 相关 0.753 · 事实 0.730</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？部件在哪里？上次是什么原因？</p>改写约束冲突，使用原问<ol><li>E203 是什么意思　·　当前　·　3 份候选资料</li><li>E203 部件在哪里 PT-101　·　当前　·　2 份候选资料</li><li>E203 上次是什么原因　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><details><summary>[2] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[3] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><details><summary>[4] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><h3>E203 的含义与部件位置</h3>
+<ul>
+<li><strong>E203 定义</strong>：根据《故障代码表》[4]，E203 代表 <strong>压力偏差</strong>。</li>
+<li><strong>对应部件</strong>：该报警关联的部件是 <strong>PT-101</strong>。</li>
+<li><strong>部件位置</strong>：在《设备图纸》中，PT-101 位于 <strong>B-2 区域</strong> [2]。</li>
+</ul>
+<h3>上次故障原因（历史记录）</h3>
+<ul>
+<li><strong>三月工单记录</strong>：根据 2026-03-01 的维修工单 [3]，E203 的历史原因是 <strong>报表偏移</strong>。</li>
+<li><strong>六月工单记录</strong>：根据 2026-06-18 的维修工单 [1]，本次（或最新）记录的 E203 结论为 <strong>传感器偏移</strong>。</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：历史原因（报表偏移）不能直接套用于本次故障。本次最新的现场记录显示原因为 <strong>传感器偏移</strong> [1]。</p>
+</blockquote>
+</div></article></template>
+<section data-key="Q05" id="Q05"><details><summary><small></small>Q05　ETCH-3000　E999 是什么故障？</summary><p>参考事实　应拒答</p><div class="grid"></div></details></section><template id="Q05-baseline" data-tag="应拒答"><article><b>完整流程</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么故障？</p><ol><li>E999 是什么故障？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q05-no_split" data-tag="应拒答"><article><b>关闭拆题</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么故障？</p><ol><li>E999 是什么故障？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q05-no_dense" data-tag="应拒答"><article><b>仅稀疏</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么故障？</p><ol><li>E999 是什么故障？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q05-no_sparse" data-tag="应拒答"><article><b>仅稠密</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么故障？</p><ol><li>E999 是什么故障？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q05-no_hyde" data-tag="应拒答"><article><b>关闭 HyDE</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么故障？</p><ol><li>E999 是什么故障？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q05-no_rerank" data-tag="应拒答"><article><b>关闭重排</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么故障？</p><ol><li>E999 是什么故障？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q05-no_semantic" data-tag="应拒答"><article><b>关闭语义路由</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么故障？</p><ol><li>E999 是什么故障？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<section data-key="Q06" id="Q06"><details><summary><small></small>Q06　ETCH-3000　E230 是什么报警？</summary><p>参考事实　E230 是泵反馈，对应 VP-201。</p><div class="grid"></div></details></section><template id="Q06-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.667 · 相关 0.912 · 事实 0.670</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E230 是什么报警？</p><ol><li>E230 是什么报警？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E230 | 泵反馈 | VP-201 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的《故障代码表》中，<strong>E230</strong> 报警的定义如下：</p>
+<ul>
+<li><strong>报警代码</strong>：<strong>E230</strong></li>
+<li><strong>说明</strong>：<strong>泵反馈</strong></li>
+<li><strong>关联部件</strong>：<strong>VP-201</strong></li>
+</ul>
+<p><strong>引用来源</strong>：</p>
+<blockquote>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>说明</th>
+<th>部件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E230</td>
+<td>泵反馈</td>
+<td>VP-201</td>
+</tr>
+<tr>
+<td>[1]</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+</div></article></template>
+<template id="Q06-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.912 · 事实 0.670</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E230 是什么报警？</p><ol><li>E230 是什么报警？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E230 | 泵反馈 | VP-201 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的《故障代码表》中，<strong>E230</strong> 报警的定义如下：</p>
+<ul>
+<li><strong>报警代码</strong>：<strong>E230</strong></li>
+<li><strong>说明</strong>：<strong>泵反馈</strong></li>
+<li><strong>关联部件</strong>：<strong>VP-201</strong></li>
+</ul>
+<blockquote>
+<p><strong>引用来源</strong>：ETCH-3000 - 故障代码表.md（已省略本地路径） (证据 ID: <code>87ffffcf2f5c4c56bcac04643e1d3eb4_1</code>)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">代码</th>
+<th style="text-align:left">说明</th>
+<th style="text-align:left">部件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>E230</strong></td>
+<td style="text-align:left"><strong>泵反馈</strong></td>
+<td style="text-align:left"><strong>VP-201</strong></td>
+</tr>
+</tbody>
+</table>
+</div></article></template>
+<template id="Q06-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.923 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E230 是什么报警？</p><ol><li>E230 是什么报警？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E230 | 泵反馈 | VP-201 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的《故障代码表》中，<strong>E230</strong> 报警的定义如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">代码</th>
+<th style="text-align:left">说明</th>
+<th style="text-align:left">部件</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">E230</td>
+<td style="text-align:left"><strong>泵反馈</strong></td>
+<td style="text-align:left"><strong>VP-201</strong></td>
+<td style="text-align:left">[1]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>[1]</strong> 故障代码表.md (ETCH-3000)</li>
+</ul>
+</div></article></template>
+<template id="Q06-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.600 · 相关 0.779 · 事实 0.400</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E230 是什么报警？</p><ol><li>E230 是什么报警？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E230 | 泵反馈 | VP-201 |</pre></details><div class="answer"><p><strong>E230 报警定义：</strong>
+根据《故障代码表》（ETCH-3000），<strong>E230</strong> 代表 <strong>泵反馈</strong>。</p>
+<ul>
+<li><strong>关联部件</strong>：VP-201 [1]</li>
+</ul>
+<p><strong>资料说明：</strong></p>
+<ul>
+<li><strong>证据来源</strong>：仅依据本轮提供的《故障代码表.md》中的表格数据。</li>
+<li><strong>其他资料状态</strong>：三月工单、六月工单及设备图纸中未包含 E230 的具体定义或相关维修记录。</li>
+</ul>
+</div></article></template>
+<template id="Q06-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.779 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E230 是什么报警？</p><ol><li>E230 是什么报警？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E230 | 泵反馈 | VP-201 |</pre></details><div class="answer"><p><strong>E230 报警定义：</strong>
+根据《故障代码表》（ETCH-3000），<strong>E230</strong> 代表 <strong>泵反馈</strong>。</p>
+<ul>
+<li><strong>关联部件</strong>：VP-201 [1]</li>
+</ul>
+<p><strong>资料说明：</strong></p>
+<ul>
+<li><strong>证据来源</strong>：仅依据本轮提供的《故障代码表.md》中的表格数据。</li>
+<li><strong>其他资料状态</strong>：三月工单、六月工单及设备图纸中未包含 E230 的具体定义或相关维修记录。</li>
+</ul>
+</div></article></template>
+<template id="Q06-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.782 · 事实 0.400</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E230 是什么报警？</p><ol><li>E230 是什么报警？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E230 | 泵反馈 | VP-201 |</pre></details><div class="answer"><p><strong>E230 报警定义</strong>：泵反馈。</p>
+<ul>
+<li><strong>部件编号</strong>：<strong>VP-201</strong></li>
+<li><strong>证据来源</strong>：[ETCH-3000, 故障代码表.md] (引用内容：| 代码 | 说明 | 部件 | \n| --- | --- | --- |\n| E230 | 泵反馈 | VP-201 |)</li>
+</ul>
+</div></article></template>
+<template id="Q06-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.667 · 相关 0.909 · 事实 0.670</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E230 是什么报警？</p><ol><li>E230 是什么报警？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E230 | 泵反馈 | VP-201 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的《故障代码表》中，<strong>E230</strong> 报警的定义如下：</p>
+<ul>
+<li><strong>报警代码</strong>：<strong>E230</strong></li>
+<li><strong>说明</strong>：<strong>泵反馈</strong></li>
+<li><strong>关联部件</strong>：<strong>VP-201</strong></li>
+</ul>
+<p><strong>引用来源</strong>：</p>
+<blockquote>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>说明</th>
+<th>部件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E230</td>
+<td>泵反馈</td>
+<td>VP-201</td>
+</tr>
+<tr>
+<td>[1]</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+</div></article></template>
+<section data-key="Q07" id="Q07"><details><summary><small></small>Q07　ETCH-3000　PT-101 在图纸什么位置？</summary><p>参考事实　PT-101 在 B-2 区域。</p><div class="grid"></div></details></section><template id="Q07-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.901 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在图纸什么位置？</p><ol><li>PT-101 在图纸什么位置？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[2] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的图纸中，<strong>PT-101</strong> 位于 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：《设备图纸.md》（型号：ETCH-3000）[1]
+<ul>
+<li>原文摘录：&quot;PT-101 的位置是图纸 B-2 区域。&quot;</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q07-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.667 · 相关 0.827 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在图纸什么位置？</p><ol><li>PT-101 在图纸什么位置？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[2] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><p>根据提供的资料，<strong>PT-101</strong> 在设备图纸中的位置如下：</p>
+<ul>
+<li><strong>位置区域</strong>：<strong>B-2 区域</strong></li>
+<li><strong>依据来源</strong>：ETCH-3000 型号《设备图纸.md》文件 [1]</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">代码</th>
+<th style="text-align:left">说明</th>
+<th style="text-align:left">部件</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">E203</td>
+<td style="text-align:left">压力偏差</td>
+<td style="text-align:left">PT-101</td>
+<td style="text-align:left">《故障代码表.md》[2]</td>
+</tr>
+</tbody>
+</table>
+</div></article></template>
+<template id="Q07-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.901 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在图纸什么位置？</p><ol><li>PT-101 在图纸什么位置？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[2] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的图纸中，<strong>PT-101</strong> 位于 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：设备图纸（<code>设备图纸.md</code>）[1]
+<ul>
+<li>原文摘录：&quot;PT-101 的位置是图纸 B-2 区域。&quot;</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q07-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.901 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在图纸什么位置？</p><ol><li>PT-101 在图纸什么位置？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[2] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的图纸中，<strong>PT-101</strong> 位于 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：《设备图纸.md》（型号：ETCH-3000）[1]
+<ul>
+<li>原文摘录：&quot;PT-101 的位置是图纸 B-2 区域。&quot; [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q07-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.901 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在图纸什么位置？</p><ol><li>PT-101 在图纸什么位置？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[2] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的图纸中，<strong>PT-101</strong> 位于 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：设备图纸（<code>设备图纸.md</code>）[1]
+<ul>
+<li>原文摘录：&quot;PT-101 的位置是图纸 B-2 区域。&quot;</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q07-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.827 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在图纸什么位置？</p><ol><li>PT-101 在图纸什么位置？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[2] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><p>根据提供的资料，<strong>PT-101</strong> 在设备图纸中的位置如下：</p>
+<ul>
+<li><strong>位置区域</strong>：<strong>B-2 区域</strong></li>
+<li><strong>依据来源</strong>：ETCH-3000 型号《设备图纸.md》[1]</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">代码</th>
+<th style="text-align:left">说明</th>
+<th style="text-align:left">部件</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">E203</td>
+<td style="text-align:left">压力偏差</td>
+<td style="text-align:left">PT-101</td>
+<td style="text-align:left">《故障代码表.md》[2]</td>
+</tr>
+</tbody>
+</table>
+</div></article></template>
+<template id="Q07-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.901 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在图纸什么位置？</p><ol><li>PT-101 在图纸什么位置？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 设备图纸.md  </summary><pre>PT-101 的位置是图纸 B-2 区域。</pre></details><details><summary>[2] 故障代码表.md  </summary><pre>| 代码 | 说明 | 部件 |
+| --- | --- | --- |
+| E203 | 压力偏差 | PT-101 |</pre></details><div class="answer"><p>在 <strong>ETCH-3000</strong> 设备的图纸中，<strong>PT-101</strong> 位于 <strong>B-2 区域</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：《设备图纸.md》（型号：ETCH-3000）[1]
+<ul>
+<li>原文摘录：&quot;PT-101 的位置是图纸 B-2 区域。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<section data-key="Q08" id="Q08"><details><summary><small></small>Q08　ETCH-3000　E203 的维修工单（截至 2026-03-31）</summary><p>参考事实　三月记录为报表偏移。</p><div class="grid"></div></details></section><template id="Q08-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.000 · 事实 0.520</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 的维修工单</p>改写约束冲突，使用原问<ol><li>E203 的维修工单　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><div class="answer"><p>基于提供的证据，关于 <strong>E203</strong> 的维修工单信息如下：</p>
+<h3>1. 工单基本信息</h3>
+<ul>
+<li><strong>设备型号</strong>: ETCH-3000 [1]</li>
+<li><strong>工单编号</strong>: <code>74a6d66152a24963996d1eecb1c8f72a</code> [1]</li>
+<li><strong>任务 ID</strong>: <code>74a6d66152a24963996d1eecb1c8f72a</code> [1]</li>
+<li><strong>事件日期</strong>: 2026-03-01 [1]</li>
+<li><strong>故障描述</strong>: E203 历史记录，报表偏移 [1]</li>
+</ul>
+<h3>2. 资料说明</h3>
+<ul>
+<li><strong>文档来源</strong>: 《三月工单.md》（版本未指定）[1]</li>
+<li><strong>资料性质</strong>: 该条目被标记为“维修工单”类型的历史记录，主要记录了报表偏移这一事件。</li>
+<li><strong>缺失信息</strong>: 当前证据中<strong>未包含</strong>具体的维修步骤、更换部件名称或编号、故障根本原因分析等详细内容。仅提供了事件发生的时间点和描述性标题。</li>
+</ul>
+<h3>3. 结论与建议</h3>
+<ul>
+<li><strong>现状</strong>: 资料仅确认了 E203 在 2026-03-01 发生过一次与“报表偏移”相关的记录，但<strong>缺乏具体的维修操作细节</strong>。</li>
+<li><strong>建议</strong>: 若需获取该工单的具体维修内容（如更换的部件、使用的试剂或执行的校准步骤），请提供包含详细步骤的完整工单文档或相关章节。</li>
+</ul>
+</div></article></template>
+<template id="Q08-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.375 · 相关 0.773 · 事实 0.550</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 的维修工单</p>改写约束冲突，使用原问<ol><li>E203 的维修工单　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><div class="answer"><p>根据提供的证据，关于 <strong>E203</strong> 的维修工单信息如下：</p>
+<ul>
+<li><strong>故障记录类型</strong>：<strong>报表偏移</strong>（Report Offset）[1]</li>
+<li><strong>设备型号</strong>：<strong>ETCH-3000</strong> [1]</li>
+<li><strong>事件日期</strong>：<strong>2026-03-01</strong> [1]</li>
+<li><strong>工单编号</strong>：<strong>74a6d66152a24963996d1eecb1c8f72a_0</strong> [1]</li>
+<li><strong>任务编号</strong>：<strong>74a6d66152a24963996d1eecb1c8f72a</strong> [1]</li>
+</ul>
+<p><strong>结论</strong>：资料中仅包含 E203 在 2026-03-01 发生“报表偏移”的历史记录，未提供具体的维修步骤、更换部件或当前待确认的故障原因。</p>
+<p><strong>引用来源</strong>：
+[1] <code>三月工单.md</code> (ETCH-3000, 版本: &quot;&quot;) - &quot;E203 历史记录，报表偏移。&quot;</p>
+</div></article></template>
+<template id="Q08-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.714 · 相关 0.815 · 事实 0.620</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 的维修工单</p>改写约束冲突，使用原问<ol><li>E203 的维修工单　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><div class="answer"><p>根据提供的证据，关于 <strong>E203</strong> 的维修工单信息如下：</p>
+<ul>
+<li><strong>故障记录类型</strong>：历史记录（非本次新发故障）[1]</li>
+<li><strong>具体事件</strong>：报表偏移 [1]</li>
+<li><strong>设备型号</strong>：ETCH-3000 [1]</li>
+<li><strong>关联文档</strong>：三月工单.md [1]</li>
+<li><strong>发生日期</strong>：2026-03-01 [1]</li>
+</ul>
+<p><strong>结论</strong>：资料中仅包含 E203 关于“报表偏移”的历史记录，未提供本次维修的具体原因、处理步骤或待确认事项。</p>
+</div></article></template>
+<template id="Q08-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.800 · 相关 0.792 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 的维修工单</p>改写约束冲突，使用原问<ol><li>E203 的维修工单　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><div class="answer"><p>根据提供的证据，关于 <strong>E203</strong> 的维修工单信息如下：</p>
+<ul>
+<li><strong>故障记录类型</strong>：<strong>报表偏移</strong>（Report Offset）[1]</li>
+<li><strong>设备型号</strong>：<strong>ETCH-3000</strong> [1]</li>
+<li><strong>事件日期</strong>：<strong>2026-03-01</strong> [1]</li>
+<li><strong>关联文档</strong>：<strong>三月工单.md</strong> [1]</li>
+</ul>
+<p><strong>结论</strong>：资料中仅包含 E203 在 2026 年 3 月 1 日发生“报表偏移”的历史记录摘要，未提供具体的维修步骤、更换部件或故障原因分析。</p>
+<p><strong>待确认事项</strong>：</p>
+<ul>
+<li>该工单是否已包含详细的维修操作指南？</li>
+<li>是否存在针对 E203 的特定维修规程（SOP）？</li>
+</ul>
+<p>如需获取详细维修内容，请提供包含具体操作步骤的完整文档或相关章节。</p>
+</div></article></template>
+<template id="Q08-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.757 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 的维修工单</p>改写约束冲突，使用原问<ol><li>E203 的维修工单　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><div class="answer"><p>根据提供的证据，关于 <strong>E203</strong> 的维修工单信息如下：</p>
+<ul>
+<li><strong>故障记录类型</strong>：<strong>报表偏移</strong>（Report Offset）[1]</li>
+<li><strong>设备型号</strong>：<strong>ETCH-3000</strong> [1]</li>
+<li><strong>关联文档</strong>：<strong>三月工单.md</strong> [1]</li>
+<li><strong>事件日期</strong>：<strong>2026-03-01</strong> [1]</li>
+<li><strong>任务编号</strong>：<code>74a6d66152a24963996d1eecb1c8f72a</code> [1]</li>
+</ul>
+<p><strong>结论</strong>：资料中仅包含 E203 在 2026-03-01 发生“报表偏移”的历史记录摘要，未提供具体的维修步骤、更换部件或故障原因详情。</p>
+<p>若您需要该工单的具体维修规程或详细操作指南，请提供包含具体操作步骤的文档片段或更详细的报警原文。</p>
+</div></article></template>
+<template id="Q08-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.444 · 相关 0.786 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 的维修工单</p>改写约束冲突，使用原问<ol><li>E203 的维修工单　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><div class="answer"><p>根据提供的证据，关于 <strong>E203</strong> 的维修工单信息如下：</p>
+<ul>
+<li><strong>故障记录类型</strong>：<strong>报表偏移</strong>（Report Offset）[1]</li>
+<li><strong>设备型号</strong>：<strong>ETCH-3000</strong> [1]</li>
+<li><strong>关联文档</strong>：<strong>三月工单.md</strong> [1]</li>
+<li><strong>事件日期</strong>：<strong>2026-03-01</strong> [1]</li>
+</ul>
+<p><strong>结论</strong>：资料中仅包含 E203 在 2026 年 3 月 1 日发生“报表偏移”的历史记录摘要，未提供具体的维修步骤、更换部件或故障原因分析。</p>
+<p><strong>待确认事项</strong>：</p>
+<ul>
+<li>该工单是否已关闭？</li>
+<li>具体的维修操作内容是什么？</li>
+<li>是否存在其他相关的 E203 维修记录？</li>
+</ul>
+</div></article></template>
+<template id="Q08-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.785 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 的维修工单</p>改写约束冲突，使用原问<ol><li>E203 的维修工单　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 三月工单.md  2026-03-01</summary><pre>E203 历史记录，报表偏移。</pre></details><div class="answer"><p>根据提供的证据，关于 <strong>E203</strong> 的维修工单信息如下：</p>
+<ul>
+<li><strong>故障类型</strong>：<strong>报表偏移</strong> [1]</li>
+<li><strong>设备型号</strong>：<strong>ETCH-3000</strong> [1]</li>
+<li><strong>记录时间</strong>：<strong>2026-03-01</strong> [1]</li>
+<li><strong>任务编号</strong>：<strong>74a6d66152a24963996d1eecb1c8f72a</strong> [1]</li>
+</ul>
+<p><strong>结论</strong>：资料中仅记录了 E203 曾发生过“报表偏移”的历史事件，未包含具体的维修步骤、更换部件或当前待处理的任务。</p>
+</div></article></template>
+<section data-key="Q09" id="Q09"><details><summary><small></small>Q09　ETCH-3000　E203 是什么意思？ → 上次呢？</summary><p>参考事实　六月工单结论为传感器偏移。</p><div class="grid"></div></details></section><template id="Q09-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.600 · 相关 0.846 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　上次维修记录是什么？</p><ol><li>E203 上次维修记录是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><h3>上次维修记录结论</h3>
+<p>根据 <strong>《六月工单》</strong>（型号：<strong>ETCH-3000</strong>，日期：<strong>2026-06-18</strong>），针对故障代码 <strong>E203</strong> 的上次维修结论如下：</p>
+<ul>
+<li><strong>故障现象</strong>：传感器偏移 [1]</li>
+<li><strong>关联部件</strong>：<strong>PT-101</strong>（压力偏差）[1]</li>
+</ul>
+<h3>资料说明</h3>
+<p>本次回答仅依据本轮提供的 <strong>《六月工单》</strong> 证据。历史回答中的“报表偏移”描述属于对过往记录的引用，不作为本次故障的直接原因或定义 [2]。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">项目</th>
+<th style="text-align:left">内容</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>维修日期</strong></td>
+<td style="text-align:left">2026-06-18</td>
+<td style="text-align:left">《六月工单》[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>故障代码</strong></td>
+<td style="text-align:left">E203</td>
+<td style="text-align:left">《六月工单》[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>最终结论</strong></td>
+<td style="text-align:left">传感器偏移</td>
+<td style="text-align:left">《六月工单》[1]</td>
+</tr>
+</tbody>
+</table>
+<p><em>(注：三月工单中提到的&quot;E203 历史记录，报表偏移” [3] 为历史背景信息，非本次维修的直接结论。)</em></p>
+</div></article></template>
+<template id="Q09-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.716 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　上次维修记录中 E203 的原因是什么？</p><ol><li>上次维修记录中 E203 的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><h3>上次维修记录结论</h3>
+<p>根据<strong>六月工单</strong>（2026-06-18），E203 故障的官方记录结论为：</p>
+<ul>
+<li><strong>原因</strong>：<strong>传感器偏移</strong> [1]</li>
+</ul>
+<hr />
+<h3>引用列表</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">编号</th>
+<th style="text-align:left">来源文件</th>
+<th style="text-align:left">关键内容摘录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">[1]</td>
+<td style="text-align:left"><code>六月工单.md</code></td>
+<td style="text-align:left"><strong>事件日期</strong>: 2026-06-18&lt;br&gt;<strong>结论</strong>: <strong>传感器偏移</strong></td>
+</tr>
+</tbody>
+</table>
+</div></article></template>
+<template id="Q09-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.400 · 相关 0.000 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　上次维修工单中 E203 的原因是什么？</p><ol><li>上次维修工单中 E203 的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>根据提供的资料，关于“上次”（即 2026-06-18 的维修记录）E203 故障的原因如下：</p>
+<h3>历史记录结论</h3>
+<p>在 <strong>2026-06-18</strong> 的维修工单中，E203 故障被确认为 <strong>传感器偏移</strong>。</p>
+<ul>
+<li><strong>证据来源</strong>：《六月工单》（型号：ETCH-3000）[1]</li>
+<li><strong>原文摘录</strong>：“事件日期：2026-06-18 ... # E203 ... # 结论 ... 传感器偏移” [1]</li>
+</ul>
+<h3>重要提示</h3>
+<ul>
+<li><strong>不可套用历史原因</strong>：本次故障（若指当前新发生的报警）不能直接套用“传感器偏移”这一过去的原因，必须结合当前现场情况进行确认。</li>
+<li><strong>部件定义</strong>：E203 始终关联部件 <strong>PT-101</strong>（压力偏差），其位置在图纸 B-2 区域 [2]。</li>
+</ul>
+<p>资料中未提供本次（当前）故障的具体原因或现场观察结果，仅记录了上次的历史结论。</p>
+</div></article></template>
+<template id="Q09-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.250 · 相关 0.685 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　上次呢？</p><ol><li>E203 上次呢？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><h3><strong>历史维修记录结论</strong></h3>
+<p>根据提供的《六月工单》[1]，上次（2026-06-18）关于故障代码 <strong>E203</strong> 的记录如下：</p>
+<ul>
+<li><strong>故障现象定义</strong>：<strong>传感器偏移</strong> [1]
+<ul>
+<li><em>注：此记录与《故障代码表》中定义的“压力偏差”存在描述差异，历史工单将其具体化为“传感器偏移”。</em></li>
+</ul>
+</li>
+<li><strong>关联部件</strong>：<strong>PT-101</strong> [1]</li>
+<li><strong>发生时间</strong>：<strong>2026-06-18</strong> [1]</li>
+</ul>
+<h3><strong>资料说明</strong></h3>
+<p>本次回答仅依据《六月工单》中的维修记录。历史回答中提到的“报表偏移”（2026-03-01）为更早的记录，非本次询问的“上次”。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">代码</th>
+<th style="text-align:left">历史定义 (2026-06-18)</th>
+<th style="text-align:left">关联部件</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">E203</td>
+<td style="text-align:left"><strong>传感器偏移</strong> [1]</td>
+<td style="text-align:left">PT-101</td>
+<td style="text-align:left">《六月工单》[1]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>引用 [1]</strong>: <code>事件日期：2026-06-18</code>, <code># E203</code>, <code>结论</code>: <code>传感器偏移</code> (来源：六月工单.md)</li>
+</ul>
+</div></article></template>
+<template id="Q09-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.286 · 相关 0.694 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　上次维修记录中 E203 的原因是什么？</p><ol><li>上次维修记录中 E203 的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><h3>历史维修记录结论</h3>
+<p>根据提供的<strong>六月工单</strong>（2026-06-18），上次 E203 故障的直接原因是：</p>
+<ul>
+<li><strong>原因</strong>：<strong>传感器偏移</strong> [1]</li>
+<li><strong>关联部件</strong>：<strong>PT-101</strong> [2]</li>
+<li><strong>证据原文</strong>：<code># 结论 \n 传感器偏移</code> [1]</li>
+</ul>
+<h3>关键信息说明</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">项目</th>
+<th style="text-align:left">内容</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>故障代码定义</strong></td>
+<td style="text-align:left">E203 = 压力偏差，部件 PT-101</td>
+<td style="text-align:left">故障代码表 [2]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>上次维修日期</strong></td>
+<td style="text-align:left">2026-06-18</td>
+<td style="text-align:left">六月工单 [1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>上次确认原因</strong></td>
+<td style="text-align:left"><strong>传感器偏移</strong></td>
+<td style="text-align:left">六月工单 [1]</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：三月工单中提到的“报表偏移”是更早的历史记录，本次故障分析仅依据最新的六月工单证据。</p>
+</blockquote>
+</div></article></template>
+<template id="Q09-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.167 · 相关 0.455 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　上次维修工单中 E203 的具体描述是什么？</p><ol><li>上次维修工单中 E203 的具体描述是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><p>关于上次（2026-06-18）的维修记录，结论如下：</p>
+<h3>历史记录</h3>
+<p>在 <strong>ETCH-3000</strong> 设备的 <strong>六月工单</strong> [1] 中，针对代码 <strong>E203</strong> 的记录显示：</p>
+<ul>
+<li><strong>事件日期</strong>：2026-06-18</li>
+<li><strong>故障描述</strong>：<strong>传感器偏移</strong></li>
+</ul>
+<h3>现场待确认事项</h3>
+<p>本次（当前）是否仍检测到压力偏差？PT-101 传感器状态是否正常？需结合最新现场数据确认，不能直接套用上次原因。</p>
+</div></article></template>
+<template id="Q09-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.167 · 相关 0.824 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　上次维修工单中 E203 的结论是什么？</p><ol><li>上次维修工单中 E203 的结论是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 六月工单.md  2026-06-18</summary><pre>事件日期：2026-06-18
+# E203
+# 结论
+传感器偏移</pre></details><div class="answer"><h3>历史维修结论</h3>
+<p>根据<strong>六月工单</strong>（型号：ETCH-3000），上次（2026-06-18）关于故障代码 <strong>E203</strong> 的维修结论为：</p>
+<ul>
+<li><strong>传感器偏移</strong>
+<ul>
+<li>引用：[1] <code># E203 # 结论 传感器偏移</code></li>
+</ul>
+</li>
+</ul>
+<h3>部件关联信息</h3>
+<ul>
+<li><strong>定义</strong>：<strong>压力偏差</strong>，关联部件为 <strong>PT-101</strong>。
+<ul>
+<li>引用：[3] <code>| E203 | 压力偏差 | PT-101 |</code></li>
+</ul>
+</li>
+<li><strong>位置</strong>：<strong>图纸 B-2 区域</strong>。
+<ul>
+<li>引用：[3] <code>PT-101 的位置是图纸 B-2 区域。</code></li>
+</ul>
+</li>
+</ul>
+<h3>现场待确认事项</h3>
+<p>当前资料中未提供本次故障的具体原因或现场状态，仅能依据历史数据推断可能涉及传感器校准问题。需结合当前仪表读数及 <strong>PT-101</strong> 实际位置进行验证。</p>
+</div></article></template>
+<section data-key="Q10" id="Q10"><details><summary><small></small>Q10　ETCH-3000　TC-312 的图纸位置？</summary><p>参考事实　应拒答</p><div class="grid"></div></details></section><template id="Q10-baseline" data-tag="应拒答"><article><b>完整流程</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 的图纸位置？</p><ol><li>TC-312 的图纸位置？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q10-no_split" data-tag="应拒答"><article><b>关闭拆题</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 的图纸位置？</p><ol><li>TC-312 的图纸位置？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q10-no_dense" data-tag="应拒答"><article><b>仅稀疏</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 的图纸位置？</p><ol><li>TC-312 的图纸位置？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q10-no_sparse" data-tag="应拒答"><article><b>仅稠密</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 的图纸位置？</p><ol><li>TC-312 的图纸位置？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q10-no_hyde" data-tag="应拒答"><article><b>关闭 HyDE</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 的图纸位置？</p><ol><li>TC-312 的图纸位置？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q10-no_rerank" data-tag="应拒答"><article><b>关闭重排</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 的图纸位置？</p><ol><li>TC-312 的图纸位置？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q10-no_semantic" data-tag="应拒答"><article><b>关闭语义路由</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 的图纸位置？</p><ol><li>TC-312 的图纸位置？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<section data-key="Q11" id="Q11"><details><summary><small></small>Q11　PECVD-6200　E203 是什么意思？</summary><p>参考事实　E203 是边缘温区偏差，对应 TC-312。</p><div class="grid"></div></details></section><template id="Q11-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.600 · 相关 0.945 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[2] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>E203</strong> 的含义如下：</p>
+<ul>
+<li><strong>故障定义</strong>：<strong>边缘温区偏差</strong>，对应测点 <strong>TC-312</strong>。
+<ul>
+<li>引用：[温区故障代码表] (证据 1)</li>
+</ul>
+</li>
+<li><strong>历史复核结论</strong>：采集通道漂移。
+<ul>
+<li>引用：[温区复核工单] (证据 2)</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：以上信息基于现有文档记录，若当前现场情况与历史记录不同，需结合最新报警原文确认具体原因。</p>
+</div></article></template>
+<template id="Q11-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.714 · 相关 0.945 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[2] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>E203</strong> 的含义如下：</p>
+<ul>
+<li><strong>定义</strong>：<strong>边缘温区偏差</strong>，对应测点 <strong>TC-312</strong>。
+<ul>
+<li>引用：[1] 温区故障代码表 (PECVD-6200)</li>
+</ul>
+</li>
+<li><strong>历史记录</strong>：曾判定为<strong>采集通道漂移</strong>。
+<ul>
+<li>引用：[2] 维修工单 (PECVD-6200, 事件日期: 2026-04-08)</li>
+</ul>
+</li>
+</ul>
+<p><strong>待确认事项</strong>：
+本次故障的具体原因需结合当前现场数据确认，不能直接套用历史记录中的“采集通道漂移”结论。</p>
+</div></article></template>
+<template id="Q11-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.571 · 相关 0.941 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[2] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>E203</strong> 的具体含义如下：</p>
+<ul>
+<li><strong>定义</strong>：<strong>边缘温区偏差</strong>，对应测点 <strong>TC-312</strong>。
+<ul>
+<li>引用：[温区故障代码表] (证据 1)</li>
+</ul>
+</li>
+<li><strong>历史复核结论</strong>：采集通道漂移。
+<ul>
+<li>引用：[温区复核工单] (证据 2)</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>该定义仅适用于当前提供的 <strong>PECVD-6200</strong> 设备资料。</li>
+<li>若涉及其他型号或版本，请提供具体信息以便查询。</li>
+</ul>
+</div></article></template>
+<template id="Q11-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.600 · 相关 0.945 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[2] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>E203</strong> 的含义如下：</p>
+<ul>
+<li><strong>故障定义</strong>：<strong>边缘温区偏差</strong>，对应测点 <strong>TC-312</strong>。
+<ul>
+<li>引用：[温区故障代码表] (证据 1)</li>
+</ul>
+</li>
+<li><strong>历史复核结论</strong>：采集通道漂移。
+<ul>
+<li>引用：[温区复核工单] (证据 2)</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：以上信息基于现有文档记录，若当前现场情况与历史记录不同，请以最新现场数据为准。</p>
+</div></article></template>
+<template id="Q11-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.600 · 相关 0.945 · 事实 0.250</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[2] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>E203</strong> 的含义如下：</p>
+<ul>
+<li><strong>故障定义</strong>：<strong>边缘温区偏差</strong>，对应测点 <strong>TC-312</strong>。
+<ul>
+<li>引用：[1] <code>温区故障代码表.md</code> (PECVD-6200)</li>
+</ul>
+</li>
+<li><strong>历史复核结论</strong>：采集通道漂移。
+<ul>
+<li>引用：[2] <code>温区复核工单.md</code> (PECVD-6200, 事件日期: 2026-04-08)</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：以上信息基于现有文档记录，若当前现场情况与历史记录不同，需结合最新报警原文及面板型号确认。</p>
+</div></article></template>
+<template id="Q11-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.945 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[2] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>E203</strong> 的含义如下：</p>
+<ul>
+<li><strong>定义</strong>：<strong>边缘温区偏差</strong>，对应测点 <strong>TC-312</strong>。
+<ul>
+<li>引用：[温区故障代码表] (证据 1)</li>
+</ul>
+</li>
+<li><strong>历史复核结论</strong>：采集通道漂移。
+<ul>
+<li>引用：[温区复核工单] (证据 2)</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>该定义仅针对当前提供的资料，未包含其他版本或型号信息。</li>
+<li>若需确认具体维修步骤或现场状态，请提供相关面板型号、标签照片或报警原文。</li>
+</ul>
+</div></article></template>
+<template id="Q11-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.941 · 事实 0.180</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[2] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>E203</strong> 的具体含义如下：</p>
+<ul>
+<li><strong>故障定义</strong>：<strong>边缘温区偏差</strong>（边缘区域温度测量值与设定值存在差异）。
+<ul>
+<li>引用来源：[1] 《温区故障代码表》原文摘录。</li>
+</ul>
+</li>
+<li><strong>关联测点</strong>：<strong>TC-312</strong>。
+<ul>
+<li>引用来源：[1] 《温区故障代码表》原文摘录。</li>
+</ul>
+</li>
+<li><strong>历史复核结论</strong>：该报警曾判定为<strong>采集通道漂移</strong>。
+<ul>
+<li>引用来源：[2] 维修工单（事件日期：2026-04-08）。</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：以上信息仅基于当前提供的故障代码表和历史工单记录。若本次现场出现 E203 报警，需结合当前温度趋势图及测点 TC-312 的实际读数进行判断，不可直接套用历史“采集通道漂移”的结论，除非有最新证据支持。</p>
+</div></article></template>
+<section data-key="Q12" id="Q12"><details><summary><small></small>Q12　PECVD-6200　TC-312 在哪里？</summary><p>参考事实　TC-312 在 C-7 区域。</p><div class="grid"></div></details></section><template id="Q12-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.864 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 在哪里？</p><ol><li>TC-312 在哪里？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域 [1]。</p>
+<ul>
+<li><strong>位置依据</strong>：根据《温区图纸》（PECVD-6200, V2），TC-312 明确标注在 C-7 区域 [1]。</li>
+<li><strong>功能说明</strong>：该测点用于监测边缘温区偏差，对应故障代码 <strong>E203</strong> [2]。</li>
+</ul>
+<blockquote>
+<p><strong>引用来源</strong>：</p>
+<ul>
+<li>[1] 《温区图纸.md》：&quot;TC-312 位于图纸 C-7 区域。&quot;</li>
+<li>[2] 《温区故障代码表.md》：&quot;E203 表示边缘温区偏差，测点 TC-312。&quot;</li>
+</ul>
+</blockquote>
+</div></article></template>
+<template id="Q12-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.429 · 相关 0.809 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 在哪里？</p><ol><li>TC-312 在哪里？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，测点 <strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域 [1]。</p>
+<ul>
+<li><strong>位置依据</strong>：根据《温区图纸》（PECVD-6200），TC-312 明确标注在 C-7 区域 [1]。</li>
+<li><strong>功能说明</strong>：该测点用于监测边缘温区偏差，对应故障代码 <strong>E203</strong> [2]。</li>
+</ul>
+<blockquote>
+<p><strong>引用来源</strong>：</p>
+<ul>
+<li>[1] 《温区图纸.md》（PECVD-6200）：&quot;TC-312 位于图纸 C-7 区域。&quot;</li>
+<li>[2] 《温区故障代码表.md》（PECVD-6200）：&quot;E203 表示边缘温区偏差，测点 TC-312。&quot;</li>
+</ul>
+</blockquote>
+</div></article></template>
+<template id="Q12-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.571 · 相关 0.900 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 在哪里？</p><ol><li>TC-312 在哪里？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><div class="answer"><p>根据提供的资料，<strong>TC-312 位于 PECVD-6200 设备的图纸 C-7 区域</strong>。</p>
+<ul>
+<li><strong>位置依据</strong>：在《温区图纸》（PECVD-6200）中明确记载：&quot;TC-312 位于图纸 C-7 区域” [1]。</li>
+<li><strong>功能说明</strong>：该测点用于监测边缘温区偏差，对应故障代码 E203 [2]。</li>
+</ul>
+<p><strong>注意</strong>：以上结论仅基于当前提供的图纸文档内容，未包含现场实际物理位置或维修历史记录。</p>
+</div></article></template>
+<template id="Q12-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.200 · 相关 0.864 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 在哪里？</p><ol><li>TC-312 在哪里？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><div class="answer"><p>在 <strong>PECVD-6200</strong> 设备中，<strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域 [1]。</p>
+<ul>
+<li><strong>位置依据</strong>：根据《温区图纸》（PECVD-6200），明确记载 TC-312 位于 C-7 区域 [1]。</li>
+<li><strong>功能说明</strong>：TC-312 是边缘温区的偏差测点，对应故障代码 E203 [2]。</li>
+</ul>
+<blockquote>
+<p><strong>引用来源</strong>：</p>
+<ul>
+<li>[1] 《温区图纸.md》（PECVD-6200）：&quot;TC-312 位于图纸 C-7 区域。&quot;</li>
+<li>[2] 《温区故障代码表.md》（PECVD-6200）：&quot;E203 表示边缘温区偏差，测点 TC-312。&quot;</li>
+</ul>
+</blockquote>
+</div></article></template>
+<template id="Q12-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.667 · 相关 0.900 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 在哪里？</p><ol><li>TC-312 在哪里？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><div class="answer"><p>根据提供的资料，<strong>TC-312 位于 PECVD-6200 设备的图纸 C-7 区域</strong>。</p>
+<ul>
+<li><strong>位置依据</strong>：在《温区图纸》（PECVD-6200）中明确记载：&quot;TC-312 位于图纸 C-7 区域” [1]。</li>
+<li><strong>功能说明</strong>：该测点用于监测边缘温区偏差，对应故障代码 E203 [2]。</li>
+</ul>
+<p><strong>注意</strong>：以上结论仅基于当前提供的图纸文档内容，未包含现场实物位置或维修历史记录。</p>
+</div></article></template>
+<template id="Q12-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.714 · 相关 0.900 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 在哪里？</p><ol><li>TC-312 在哪里？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><div class="answer"><p>根据提供的资料，<strong>TC-312 位于 PECVD-6200 设备的图纸 C-7 区域</strong>。</p>
+<ul>
+<li><strong>位置依据</strong>：在《温区图纸》（PECVD-6200）中明确记载：&quot;TC-312 位于图纸 C-7 区域” [1]。</li>
+<li><strong>功能说明</strong>：该测点用于监测边缘温区偏差，对应故障代码 E203 [2]。</li>
+</ul>
+<p><strong>注意</strong>：以上结论仅基于当前提供的图纸文档内容，未包含现场实物位置或维修历史记录。</p>
+</div></article></template>
+<template id="Q12-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.900 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　TC-312 在哪里？</p><ol><li>TC-312 在哪里？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><div class="answer"><p>根据提供的资料，<strong>TC-312 位于 PECVD-6200 设备的图纸 C-7 区域</strong>。</p>
+<ul>
+<li><strong>位置依据</strong>：在《温区图纸》（PECVD-6200）中明确记载：&quot;TC-312 位于图纸 C-7 区域” [1]。</li>
+<li><strong>功能说明</strong>：该测点用于监测边缘温区偏差，对应故障代码 E203 [2]。</li>
+</ul>
+<blockquote>
+<p><strong>引用来源</strong>：</p>
+<ul>
+<li>[1] 《温区图纸.md》（PECVD-6200）：&quot;TC-312 位于图纸 C-7 区域。”</li>
+<li>[2] 《温区故障代码表.md》（PECVD-6200）：&quot;E203 表示边缘温区偏差，测点 TC-312。”</li>
+</ul>
+</blockquote>
+</div></article></template>
+<section data-key="Q13" id="Q13"><details><summary><small></small>Q13　PECVD-6200　E203 上次是什么原因？</summary><p>参考事实　四月工单记录采集通道漂移。</p><div class="grid"></div></details></section><template id="Q13-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.697 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么原因？</p><ol><li>E203 是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 上次（即 2026-04-08 的复核记录）的原因是：采集通道漂移</strong>。</p>
+<ul>
+<li><strong>故障代码定义</strong>：E203 表示边缘温区偏差，对应测点 <strong>TC-312</strong> [1]。</li>
+<li><strong>历史原因结论</strong>：在维修工单中，E203 的复核结论明确为 <strong>采集通道漂移</strong> [1]。</li>
+</ul>
+<blockquote>
+<p><strong>引用说明</strong>：</p>
+<ul>
+<li>[1] 来源文件：<code>温区复核工单.md</code> (PECVD-6200)，证据文本：&quot;E203 复核结论为采集通道漂移。&quot;</li>
+</ul>
+</blockquote>
+</div></article></template>
+<template id="Q13-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.790 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次的原因是：采集通道漂移</strong>。</p>
+<ul>
+<li><strong>结论</strong>：E203 复核结论为采集通道漂移。</li>
+<li><strong>引用</strong>：[1] 维修工单（PECVD-6200, 温区复核工单.md）</li>
+</ul>
+</div></article></template>
+<template id="Q13-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.731 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V2 温区故障代码 E203 的原因是什么？</p><ol><li>PECVD-6200 V2 温区故障代码 E203 的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 上次（即 2026-04-08 的复核记录）的原因是：采集通道漂移</strong>。</p>
+<ul>
+<li><strong>结论</strong>：E203 上次故障原因为<strong>采集通道漂移</strong>。</li>
+<li><strong>引用依据</strong>：
+<ul>
+<li>[1] 维修工单 (ID: <code>4f9b589200dc4cc9a1db01b198392d0c</code>)，事件日期：2026-04-08。原文摘录：&quot;E203 复核结论为采集通道漂移。”</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：本次故障（若指当前未提供新证据的情况）原因无法确定，资料不足。</p>
+</div></article></template>
+<template id="Q13-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.200 · 相关 0.782 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么原因？</p><ol><li>E203 是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 上次的原因是：采集通道漂移</strong>。</p>
+<ul>
+<li><strong>故障代码定义</strong>：E203 表示边缘温区偏差，对应测点 TC-312 [1]。</li>
+<li><strong>历史复核结论</strong>：在维修工单中，E203 的复核结论明确为“采集通道漂移” [1]。</li>
+</ul>
+<blockquote>
+<p><strong>引用来源</strong>：</p>
+<ul>
+<li>《温区故障代码表》：E203 表示边缘温区偏差，测点 TC-312 [1]</li>
+<li>《维修工单》（PECVD-6200）：E203 复核结论为采集通道漂移 [1]</li>
+</ul>
+</blockquote>
+</div></article></template>
+<template id="Q13-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.400 · 相关 0.777 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么原因？</p><ol><li>E203 是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 上次的原因是：采集通道漂移</strong>。</p>
+<ul>
+<li><strong>故障代码定义</strong>：E203 表示边缘温区偏差，对应测点 TC-312 [1]。</li>
+<li><strong>历史记录结论</strong>：在维修工单中，E203 的复核结论明确为“采集通道漂移” [1]。</li>
+</ul>
+<blockquote>
+<p><strong>引用说明</strong>：</p>
+<ul>
+<li>[1] 来源：PECVD-6200《温区复核工单.md》（维修工单 ID: 4f9b589200dc4cc9a1db01b198392d0c），事件日期：2026-04-08。原文摘录：&quot;E203 复核结论为采集通道漂移。”</li>
+</ul>
+</blockquote>
+</div></article></template>
+<template id="Q13-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.429 · 相关 0.755 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么原因？</p><ol><li>E203 是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 上次（指 2026-04-08 的复核记录）的原因是：采集通道漂移</strong>。</p>
+<ul>
+<li><strong>结论</strong>：E203 上次故障原因为<strong>采集通道漂移</strong>。</li>
+<li><strong>引用</strong>：
+<ul>
+<li>[1] 维修工单 (ID: <code>4f9b589200dc4cc9a1db01b198392d0c</code>)，事件日期：2026-04-08。原文摘录：&quot;E203 复核结论为采集通道漂移。”</li>
+</ul>
+</li>
+</ul>
+<p><strong>注意</strong>：</p>
+<ul>
+<li><strong>定义确认</strong>：根据《温区故障代码表》，E203 表示边缘温区偏差，测点 TC-312 [证据未直接提供该表格内容，但定义了代码含义]。</li>
+<li><strong>历史区分</strong>：本次回答仅依据 2026-04-08 的维修工单结论。若无其他历史记录，无法判断此前（如 2026-04-08 之前）的具体原因。</li>
+<li><strong>资料限制</strong>：当前资料中未包含 E203 故障发生前的详细历史维修记录或更早的趋势分析数据，因此无法追溯该故障在“上次”之前的根本原因演变。</li>
+</ul>
+</div></article></template>
+<template id="Q13-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.781 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 故障码的原因是什么？</p><ol><li>E203 故障码的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 故障码上次的原因是：采集通道漂移</strong>。</p>
+<ul>
+<li><strong>结论</strong>：E203 复核结论为采集通道漂移。</li>
+<li><strong>引用</strong>：维修工单（ID: <code>4f9b589200dc4cc9a1db01b198392d0c_0</code>）[1]</li>
+</ul>
+<blockquote>
+<p>[1] &quot;E203 复核结论为采集通道漂移。&quot; (来源：温区复核工单.md)</p>
+</blockquote>
+</div></article></template>
+<section data-key="Q14" id="Q14"><details><summary><small></small>Q14　PECVD-6200　E203 是什么意思？部件在哪里？上次是什么原因？</summary><p>参考事实　E203 是边缘温区偏差，对应 TC-312。TC-312 在 C-7 区域。四月工单记录采集通道漂移。</p><div class="grid"></div></details></section><template id="Q14-baseline" data-tag="证据未找齐"><article><b>完整流程</b>　召回 33%　1 组检索<p>忠实 0.200 · 相关 0.728 · 事实 0.670</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V2 中 E203 故障码的含义是什么？</p><ol><li>PECVD-6200 V2 中 E203 故障码的含义是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><h3>1. E203 故障码含义</h3>
+<p>根据《温区故障代码表》[1]，<strong>E203</strong> 表示<strong>边缘温区偏差</strong>，对应的测点为 <strong>TC-312</strong>。</p>
+<h3>2. 部件位置</h3>
+<p>根据《温区图纸》[1]，部件 <strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域。</p>
+<h3>3. 上次故障原因</h3>
+<p>根据《维修工单》[1]（事件日期：2026-04-08），E203 复核结论为<strong>采集通道漂移</strong>。</p>
+</div></article></template>
+<template id="Q14-no_split" data-tag="证据未找齐"><article><b>关闭拆题</b>　召回 33%　1 组检索<p>忠实 0.273 · 相关 0.869 · 事实 0.290</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V2 中 E203 故障码的含义是什么？</p><ol><li>PECVD-6200 V2 中 E203 故障码的含义是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><h3>故障代码含义与部件位置</h3>
+<ul>
+<li><strong>E203 定义</strong>：根据《温区故障代码表》，<strong>E203</strong> 表示<strong>边缘温区偏差</strong>，对应的测点为 <strong>TC-312</strong> [4]。</li>
+<li><strong>部件位置</strong>：在 PECVD-6200 的《温区图纸》中，<strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域 [3]。</li>
+</ul>
+<h3>上次故障原因</h3>
+<ul>
+<li><strong>历史原因</strong>：根据编号为 <code>4f9b589200dc4cc9a1db01b198392d0c</code> 的维修工单（事件日期：2026-04-08），E203 复核结论为<strong>采集通道漂移</strong> [1]。</li>
+</ul>
+<h3>待确认事项与注意事项</h3>
+<ul>
+<li><strong>视觉观察限制</strong>：禁止凭灯色或图片推断故障，资料中无相关视觉证据支持。</li>
+<li><strong>规程复述</strong>：仅依据现有证据（维修工单）说明上次原因为“采集通道漂移”，未经验证的现场操作不予提供。</li>
+<li><strong>版本区分</strong>：上述信息基于 PECVD-6200 V2 及当前提供的证据，不同版本资料需另行查询。</li>
+</ul>
+</div></article></template>
+<template id="Q14-no_dense" data-tag="证据未找齐"><article><b>仅稀疏</b>　召回 33%　1 组检索<p>忠实 0.250 · 相关 0.798 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V2 中 E203 故障码的含义是什么？</p><ol><li>PECVD-6200 V2 中 E203 故障码的含义是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><h3>1. E203 故障码含义</h3>
+<p>根据<strong>PECVD-6200</strong>的《温区故障代码表》，<strong>E203</strong>表示<strong>边缘温区偏差</strong>，对应的测点为 <strong>TC-312</strong> [4]。</p>
+<h3>2. 部件位置</h3>
+<p>根据《温区图纸》（PECVD-6200），部件 <strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域 [4]。</p>
+<h3>3. 上次故障原因</h3>
+<p>根据维修工单记录，E203 的复核结论为<strong>采集通道漂移</strong> [5]。</p>
+<hr />
+<p><strong>引用列表：</strong></p>
+<ul>
+<li>[4] 《温区故障代码表》：E203 表示边缘温区偏差，测点 TC-312。</li>
+<li>[5] 维修工单（PECVD-6200）：E203 复核结论为采集通道漂移。</li>
+</ul>
+</div></article></template>
+<template id="Q14-no_sparse" data-tag="证据未找齐"><article><b>仅稠密</b>　召回 33%　1 组检索<p>忠实 0.200 · 相关 0.716 · 事实 0.330</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V2 中 E203 故障码的含义是什么？</p><ol><li>PECVD-6200 V2 中 E203 故障码的含义是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><h3>1. E203 故障码含义</h3>
+<p>根据<strong>温区故障代码表</strong>，E203 表示<strong>边缘温区偏差</strong>，对应的测点为 <strong>TC-312</strong> [1]。</p>
+<h3>2. 部件位置</h3>
+<p>根据<strong>温区图纸</strong>，部件 <strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域 [1]。</p>
+<h3>3. 上次故障原因</h3>
+<p>根据<strong>维修工单</strong>（ID: <code>4f9b589200dc4cc9a1db01b198392d0c</code>，日期：2026-04-08），E203 的复核结论为<strong>采集通道漂移</strong> [1]。</p>
+<hr />
+<p><strong>引用列表：</strong></p>
+<ul>
+<li>[1] <strong>温区故障代码表</strong>: E203 表示边缘温区偏差，测点 TC-312。</li>
+<li>[1] <strong>温区图纸</strong>: TC-312 位于图纸 C-7 区域。</li>
+<li>[1] <strong>维修工单</strong> (PECVD-6200): E203 复核结论为采集通道漂移。</li>
+</ul>
+</div></article></template>
+<template id="Q14-no_hyde" data-tag="证据未找齐"><article><b>关闭 HyDE</b>　召回 33%　1 组检索<p>忠实 0.250 · 相关 0.798 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V2 中 E203 故障码的含义是什么？</p><ol><li>PECVD-6200 V2 中 E203 故障码的含义是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><h3>1. E203 故障码含义</h3>
+<p>根据《温区故障代码表》，<strong>E203</strong> 表示<strong>边缘温区偏差</strong>，对应的测点为 <strong>TC-312</strong> [1]。</p>
+<h3>2. 部件位置</h3>
+<p>在 PECVD-6200 设备中，部件 <strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域 [1]。</p>
+<h3>3. 上次故障原因</h3>
+<p>根据《维修工单》（ID: <code>4f9b589200dc4cc9a1db01b198392d0c</code>，日期：2026-04-08）的记录，E203 复核结论为<strong>采集通道漂移</strong> [1]。</p>
+<hr />
+<p><strong>引用列表：</strong></p>
+<ul>
+<li>[1] <strong>温区故障代码表</strong>: E203 表示边缘温区偏差，测点 TC-312。</li>
+<li>[1] <strong>温区图纸</strong>: TC-312 位于图纸 C-7 区域。</li>
+<li>[1] <strong>维修工单</strong> (PECVD-6200, 2026-04-08): E203 复核结论为采集通道漂移。</li>
+</ul>
+</div></article></template>
+<template id="Q14-no_rerank" data-tag="证据未找齐"><article><b>关闭重排</b>　召回 33%　1 组检索<p>忠实 0.400 · 相关 0.731 · 事实 0.360</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V2 中 E203 故障码的含义是什么？</p><ol><li>PECVD-6200 V2 中 E203 故障码的含义是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><h3>E203 故障码定义与部件位置</h3>
+<ul>
+<li><strong>故障含义</strong>：<strong>边缘温区偏差</strong>。
+<ul>
+<li>[1] 根据《温区故障代码表》（PECVD-6200），E203 表示边缘温区偏差，测点为 <strong>TC-312</strong>。</li>
+</ul>
+</li>
+<li><strong>部件位置</strong>：位于图纸 <strong>C-7</strong> 区域。
+<ul>
+<li>[1] 根据《温区图纸》（PECVD-6200），<strong>TC-312</strong> 位于图纸 C-7 区域。</li>
+</ul>
+</li>
+</ul>
+<h3>上次故障原因与历史记录</h3>
+<ul>
+<li><strong>历史原因结论</strong>：<strong>采集通道漂移</strong>。
+<ul>
+<li>[1] 根据维修工单（ID: <code>4f9b589200dc4cc9a1db01b198392d0c</code>，日期：2026-04-08），E203 复核结论为采集通道漂移。</li>
+</ul>
+</li>
+<li><strong>资料不足项</strong>：
+<ul>
+<li>当前资料中未包含本次故障（即本轮提问所指）的具体原因或现场待确认事项。</li>
+<li>[1] 证据列表中仅有一条历史维修工单记录，无针对“上次”以外的其他历史记录或本次故障的现场数据。</li>
+</ul>
+</li>
+</ul>
+<h3>总结与注意事项</h3>
+<ul>
+<li><strong>关键术语</strong>：<strong>TC-312</strong>（测点）、<strong>C-7</strong>（图纸区域）、<strong>采集通道漂移</strong>。</li>
+<li><strong>操作建议</strong>：由于缺乏本次故障的具体现场证据，无法直接套用历史原因。建议检查 <strong>TC-312</strong> 对应的传感器或信号采集线路是否存在物理损伤或接触不良。</li>
+<li><strong>资料限制</strong>：未提供温度趋势图、报警原文或面板型号等额外信息以辅助判断。</li>
+</ul>
+</div></article></template>
+<template id="Q14-no_semantic" data-tag="证据未找齐"><article><b>关闭语义路由</b>　召回 67%　3 组检索<p>忠实 0.400 · 相关 0.892 · 事实 0.570</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V2 中 E203 的含义是什么？部件位置在哪？上次故障原因是什么？</p><ol><li>PECVD-6200 V2 中 E203 的含义是什么　·　当前　·　2 份候选资料</li><li>E203 部件位置在哪　·　当前　·　2 份候选资料</li><li>E203 上次故障原因是什么　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[2] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><h3>1. E203 的含义是什么？</h3>
+<p>在 <strong>PECVD-6200</strong> 设备中，<strong>E203</strong> 表示<strong>边缘温区偏差</strong>，对应的测点是 <strong>TC-312</strong> [1]。</p>
+<h3>2. 部件位置在哪？</h3>
+<p>根据图纸信息，部件 <strong>TC-312</strong> 位于图纸 <strong>C-7</strong> 区域 [1]。</p>
+<h3>3. 上次故障原因是什么？</h3>
+<p>本次（或最近一次复核）的结论为：<strong>采集通道漂移</strong> [2]。
+<em>注：资料中未提供更早的历史故障记录，仅能依据当前工单确认上述原因。</em></p>
+</div></article></template>
+<section data-key="Q15" id="Q15"><details><summary><small></small>Q15　PECVD-6200　温区趋势记录的归档周期是多久？</summary><p>参考事实　V2 归档周期为三十天。</p><div class="grid"></div></details></section><template id="Q15-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.667 · 相关 0.968 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　当前　·　4 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[3] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的资料，<strong>PECVD-6200</strong> 设备温区趋势记录的归档周期为 <strong>30 天</strong>。</p>
+<ul>
+<li><strong>结论</strong>：归档周期为 30 天。</li>
+<li><strong>依据</strong>：
+<ul>
+<li>文件《趋势记录说明.md》（版本 V2）明确记载：“温区趋势记录的归档周期为三十天” [1]。</li>
+</ul>
+</li>
+</ul>
+<p>其他资料（如故障代码表、维修工单）涉及的是测点 TC-312 的偏差报警 E203 及复核结论，与归档周期无关。</p>
+</div></article></template>
+<template id="Q15-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.810 · 事实 0.800</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　当前　·　4 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[3] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p><strong>温区趋势记录的归档周期为 30 天</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：PECVD-6200《趋势记录说明.md》（V2 版）[1]。
+<ul>
+<li>引用原文：“温区趋势记录的归档周期为三十天。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q15-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.000 · 相关 0.972 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　当前　·　4 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[3] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><div class="answer"><p>根据提供的资料，<strong>PECVD-6200</strong> 设备的温区趋势记录归档周期为 <strong>30 天</strong>。</p>
+<ul>
+<li><strong>结论</strong>：三十天</li>
+<li><strong>依据来源</strong>：《趋势记录说明.md》（V2 版）[1]</li>
+</ul>
+</div></article></template>
+<template id="Q15-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.250 · 相关 0.950 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　当前　·　4 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[3] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的资料，<strong>PECVD-6200</strong> 设备中温区趋势记录的归档周期为 <strong>30 天</strong>。</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期是三十天。</li>
+<li><strong>依据</strong>：<strong>PECVD-6200</strong>《趋势记录说明.md》（V2 版）明确记载：“温区趋势记录的归档周期为三十天” [1]。</li>
+</ul>
+<p>其他相关背景信息如下：</p>
+<ul>
+<li><strong>故障代码关联</strong>：测点 <strong>TC-312</strong> 对应边缘温区偏差报警 <strong>E203</strong> [2]。</li>
+<li><strong>历史复核记录</strong>：针对 E203 的复核工单（2026-04-08）结论为“采集通道漂移” [3]。</li>
+</ul>
+</div></article></template>
+<template id="Q15-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.813 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　当前　·　4 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[3] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p><strong>温区趋势记录的归档周期为 30 天。</strong></p>
+<ul>
+<li><strong>依据来源</strong>：PECVD-6200《趋势记录说明.md》（V2 版）[1]。
+<ul>
+<li>引用内容：“温区趋势记录的归档周期为三十天。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q15-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.667 · 相关 0.979 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　当前　·　4 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[3] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><details><summary>[4] 温区图纸.md  </summary><pre>TC-312 位于图纸 C-7 区域。</pre></details><div class="answer"><p>根据提供的资料，<strong>PECVD-6200</strong> 设备的温区趋势记录归档周期为 <strong>30 天</strong>。</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期是三十天。</li>
+<li><strong>引用依据</strong>：
+<ul>
+<li>[1] 《趋势记录说明.md》（V2 版）明确记载：“温区趋势记录的归档周期为三十天。”</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q15-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.979 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　当前　·　4 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><details><summary>[2] 温区故障代码表.md  </summary><pre>E203 表示边缘温区偏差，测点 TC-312。</pre></details><details><summary>[3] 温区复核工单.md  2026-04-08</summary><pre>E203 复核结论为采集通道漂移。</pre></details><div class="answer"><p>根据提供的资料，<strong>PECVD-6200</strong> 设备的温区趋势记录归档周期为 <strong>30 天</strong>。</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期是三十天。</li>
+<li><strong>引用依据</strong>：
+<ul>
+<li>[1] <strong>PECVD-6200</strong> 《趋势记录说明.md》（V2）：“温区趋势记录的归档周期为三十天。”</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<section data-key="Q16" id="Q16"><details><summary><small></small>Q16　PECVD-6200　温区趋势记录的归档周期是多久？</summary><p>参考事实　V1 归档周期为七天。</p><div class="grid"></div></details></section><template id="Q16-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.964 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　V1　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><div class="answer"><p>针对 <strong>PECVD-6200</strong> 设备，温区趋势记录的归档周期为 <strong>7天</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：《PECVD-6200 趋势记录说明》(V1) [1]
+<ul>
+<li>原文摘录：“温区趋势记录的归档周期为七天。”</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q16-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.964 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　V1　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><div class="answer"><p>针对 <strong>PECVD-6200</strong> 设备，温区趋势记录的归档周期为 <strong>7天</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：《PECVD-6200 趋势记录说明》（V1）[1]
+<ul>
+<li>原文摘录：“温区趋势记录的归档周期为七天。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q16-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.000 · 相关 0.963 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　V1　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><div class="answer"><p>根据 <strong>PECVD-6200</strong> 设备《趋势记录说明》（V1）的记载，温区趋势记录的归档周期为 <strong>七天</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：[PECVD-6200, 趋势记录说明.md, V1]
+<ul>
+<li>“温区趋势记录的归档周期为七天。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q16-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.000 · 相关 0.960 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　V1　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><div class="answer"><p>对于 <strong>PECVD-6200</strong> 设备，温区趋势记录的归档周期为 <strong>7天</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：《PECVD-6200 趋势记录说明》（V1）[1]
+<ul>
+<li>“温区趋势记录的归档周期为七天。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q16-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 1.000 · 相关 0.964 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　V1　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><div class="answer"><p>根据 <strong>PECVD-6200</strong> 设备《趋势记录说明》（V1）的记载，温区趋势记录的归档周期为 <strong>七天</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：[PECVD-6200, 趋势记录说明.md, V1]
+<ul>
+<li>原文摘录：“温区趋势记录的归档周期为七天。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q16-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.000 · 相关 0.961 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　V1　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><div class="answer"><p>根据 <strong>PECVD-6200</strong> 设备《趋势记录说明》（V1）的记载，温区趋势记录的归档周期为 <strong>七天</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：[PECVD-6200, 趋势记录说明.md, V1]
+<ul>
+<li>“温区趋势记录的归档周期为七天。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q16-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.964 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　温区趋势记录的归档周期是多久？</p><ol><li>温区趋势记录的归档周期是多久？　·　V1　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><div class="answer"><p>针对 <strong>PECVD-6200</strong> 设备，温区趋势记录的归档周期为 <strong>7天</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：《PECVD-6200 趋势记录说明》（V1）[1]
+<ul>
+<li>原文摘录：“温区趋势记录的归档周期为七天。” [1]</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<section data-key="Q17" id="Q17"><details><summary><small></small>Q17　PECVD-6200　V1 和 V2 的温区趋势记录归档周期有何区别？</summary><p>参考事实　V1 归档周期为七天。V2 归档周期为三十天。</p><div class="grid"></div></details></section><template id="Q17-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　4 组检索<p>忠实 0.750 · 相关 0.866 · 事实 1.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V1 和 V2 版本中，温区趋势记录归档周期的区别是什么？</p><ol><li>PECVD-6200 V1 版本的温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V1 版本的温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li><li>PECVD-6200 V2 版本的温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V2 版本的温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><details><summary>[2] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><div class="answer"><h3>PECVD-6200 温区趋势记录归档周期对比</h3>
+<p>根据提供的证据，<strong>PECVD-6200</strong> 不同版本中温区趋势记录的归档周期存在显著差异：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">版本号</th>
+<th style="text-align:left">归档周期</th>
+<th style="text-align:left">依据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>V1</strong></td>
+<td style="text-align:left"><strong>7 天</strong></td>
+<td style="text-align:left">[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>V2</strong></td>
+<td style="text-align:left"><strong>30 天</strong></td>
+<td style="text-align:left">[2]</td>
+</tr>
+</tbody>
+</table>
+<h4>详细说明</h4>
+<ul>
+<li>
+<p><strong>PECVD-6200 V1 版本</strong>：</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期为 <strong>7 天</strong>。</li>
+<li><strong>引用</strong>：[1] (文件：<code>趋势记录说明.md</code>, 版本：V1)</li>
+<li><strong>原文摘录</strong>：“温区趋势记录的归档周期为七天。”</li>
+</ul>
+</li>
+<li>
+<p><strong>PECVD-6200 V2 版本</strong>：</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期为 <strong>30 天</strong>。</li>
+<li><strong>引用</strong>：[2] (文件：<code>趋势记录说明.md</code>, 版本：V2)</li>
+<li><strong>原文摘录</strong>：“温区趋势记录的归档周期为三十天。”</li>
+</ul>
+</li>
+</ul>
+<h4>注意事项</h4>
+<ul>
+<li>不同版本的规程差异巨大，操作时需严格核对设备当前版本号。</li>
+<li>资料中未提及 V1 和 V2 之间的变更原因或过渡期，仅陈述了各自的规定。</li>
+</ul>
+</div></article></template>
+<template id="Q17-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　2 组检索<p>忠实 0.000 · 相关 0.886 · 事实 1.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V1 和 V2 版本中，温区趋势记录归档周期的区别是什么？</p><ol><li>PECVD-6200 V1 和 V2 版本中，温区趋势记录归档周期的区别是什么？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V1 和 V2 版本中，温区趋势记录归档周期的区别是什么？　·　V2　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><details><summary>[2] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><div class="answer"><h3>PECVD-6200 温区趋势记录归档周期对比</h3>
+<p>根据提供的资料，<strong>PECVD-6200</strong> 不同版本中温区趋势记录的归档周期存在显著差异：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">版本</th>
+<th style="text-align:left">归档周期</th>
+<th style="text-align:left">依据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>V1</strong></td>
+<td style="text-align:left"><strong>7 天</strong></td>
+<td style="text-align:left">[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>V2</strong></td>
+<td style="text-align:left"><strong>30 天</strong></td>
+<td style="text-align:left">[2]</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>V1 版本定义</strong>：温区趋势记录的归档周期为七天 [1]。</li>
+<li><strong>V2 版本定义</strong>：温区趋势记录的归档周期为三十天 [2]。</li>
+</ul>
+</div></article></template>
+<template id="Q17-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　4 组检索<p>忠实 1.000 · 相关 0.872 · 事实 0.800</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V1 和 V2 温区趋势记录归档周期的区别是什么？</p><ol><li>PECVD-6200 V1 温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V1 温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li><li>PECVD-6200 V2 温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V2 温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><details><summary>[2] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><div class="answer"><h3>PECVD-6200 温区趋势记录归档周期对比</h3>
+<p>根据提供的证据，<strong>PECVD-6200</strong> 不同版本的操作手册中，温区趋势记录的归档周期存在显著差异：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">版本号</th>
+<th style="text-align:left">归档周期</th>
+<th style="text-align:left">依据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>V1</strong></td>
+<td style="text-align:left"><strong>7 天</strong></td>
+<td style="text-align:left">[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>V2</strong></td>
+<td style="text-align:left"><strong>30 天</strong></td>
+<td style="text-align:left">[2]</td>
+</tr>
+</tbody>
+</table>
+<h4>详细结论与引用</h4>
+<ul>
+<li>
+<p><strong>PECVD-6200 V1 版本</strong>：</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期为 <strong>7 天</strong>。</li>
+<li><strong>引用</strong>：<strong>[1]</strong> (文件：<code>趋势记录说明.md</code>, 版本：V1, 原文摘录：“温区趋势记录的归档周期为七天。”)</li>
+</ul>
+</li>
+<li>
+<p><strong>PECVD-6200 V2 版本</strong>：</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期为 <strong>30 天</strong>。</li>
+<li><strong>引用</strong>：<strong>[2]</strong> (文件：<code>趋势记录说明.md</code>, 版本：V2, 原文摘录：“温区趋势记录的归档周期为三十天。”)</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：资料中未提供 V1 版本的 V2 文档内容或反之，因此无法交叉验证其他组合（如“V2 在 V1 手册中的规定”），仅能依据各自版本对应的独立证据作答。</p>
+</blockquote>
+</div></article></template>
+<template id="Q17-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　4 组检索<p>忠实 0.750 · 相关 0.953 · 事实 0.670</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 的 V1 和 V2 版本中，温区趋势记录归档周期的区别是什么？</p><ol><li>V1 版本的温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>V1 版本的温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li><li>V2 版本的温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>V2 版本的温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><details><summary>[2] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><div class="answer"><h3>V1 与 V2 版本温区趋势记录归档周期对比</h3>
+<p>针对 <strong>PECVD-6200</strong> 型号设备，不同版本的《趋势记录说明》中关于温区趋势记录归档周期的规定如下：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">问题</th>
+<th style="text-align:center">版本</th>
+<th style="text-align:center">归档周期</th>
+<th style="text-align:center">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">V1 版本的温区趋势记录归档周期是多少？</td>
+<td style="text-align:center"><strong>V1</strong></td>
+<td style="text-align:center"><strong>7 天</strong></td>
+<td style="text-align:center">[1]</td>
+</tr>
+<tr>
+<td style="text-align:left">V1 版本的温区趋势记录归档周期是多少？</td>
+<td style="text-align:center"><strong>V2</strong></td>
+<td style="text-align:center"><strong>30 天</strong></td>
+<td style="text-align:center">[2]</td>
+</tr>
+<tr>
+<td style="text-align:left">V2 版本的温区趋势记录归档周期是多少？</td>
+<td style="text-align:center"><strong>V1</strong></td>
+<td style="text-align:center"><strong>资料不足</strong></td>
+<td style="text-align:center">-</td>
+</tr>
+<tr>
+<td style="text-align:left">V2 版本的温区趋势记录归档周期是多少？</td>
+<td style="text-align:center"><strong>V2</strong></td>
+<td style="text-align:center"><strong>30 天</strong></td>
+<td style="text-align:center">[2]</td>
+</tr>
+</tbody>
+</table>
+<h4>详细说明</h4>
+<ul>
+<li>
+<p><strong>PECVD-6200 V1 版本</strong>：</p>
+<ul>
+<li><strong>定义</strong>：根据手册规定，温区趋势记录的归档周期为 <strong>7 天</strong>。</li>
+<li><strong>引用</strong>：[1] &quot;温区趋势记录的归档周期为七天。&quot;</li>
+</ul>
+</li>
+<li>
+<p><strong>PECVD-6200 V2 版本</strong>：</p>
+<ul>
+<li><strong>定义</strong>：根据手册规定，温区趋势记录的归档周期为 <strong>30 天</strong>。</li>
+<li><strong>引用</strong>：[2] &quot;温区趋势记录的归档周期为三十天。&quot;</li>
+</ul>
+</li>
+<li>
+<p><strong>交叉查询结果</strong>：</p>
+<ul>
+<li>询问 V1 版本在 V2 文档中的定义（即“V1 版本的...引用 [2]&quot;）或 V2 版本在 V1 文档中的定义（即“V2 版本的...引用 [1]&quot;），当前提供的证据中不存在此类交叉定义的记录。</li>
+<li><strong>结论</strong>：上述两项查询的对应资料不足，无法回答。</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q17-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　4 组检索<p>忠实 0.000 · 相关 0.879 · 事实 1.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V1 和 V2 温区趋势记录归档周期的区别是什么？</p><ol><li>PECVD-6200 V1 温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V1 温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li><li>PECVD-6200 V2 温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V2 温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><details><summary>[2] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><div class="answer"><h3>PECVD-6200 温区趋势记录归档周期对比</h3>
+<p>根据提供的证据，<strong>PECVD-6200</strong> 不同版本的操作手册中，温区趋势记录的归档周期存在显著差异：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">版本号</th>
+<th style="text-align:left">归档周期</th>
+<th style="text-align:left">依据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>V1</strong></td>
+<td style="text-align:left"><strong>7 天</strong></td>
+<td style="text-align:left">[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>V2</strong></td>
+<td style="text-align:left"><strong>30 天</strong></td>
+<td style="text-align:left">[2]</td>
+</tr>
+</tbody>
+</table>
+<h4>详细说明</h4>
+<ul>
+<li>
+<p><strong>PECVD-6200 V1 版本</strong></p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期为 <strong>7 天</strong>。</li>
+<li><strong>引用</strong>：<strong>PECVD-6200</strong>, <code>趋势记录说明.md</code>, <strong>V1</strong>: &quot;温区趋势记录的归档周期为七天。&quot; [1]</li>
+</ul>
+</li>
+<li>
+<p><strong>PECVD-6200 V2 版本</strong></p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期为 <strong>30 天</strong>。</li>
+<li><strong>引用</strong>：<strong>PECVD-6200</strong>, <code>趋势记录说明.md</code>, <strong>V2</strong>: &quot;温区趋势记录的归档周期为三十天。&quot; [2]</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：请根据实际使用的设备版本号（V1 或 V2）确认对应的归档策略，切勿混淆两个版本的规程。</p>
+</blockquote>
+</div></article></template>
+<template id="Q17-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　4 组检索<p>忠实 0.667 · 相关 0.875 · 事实 1.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V1 和 V2 温区趋势记录归档周期的区别是什么？</p><ol><li>PECVD-6200 V1 温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V1 温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li><li>PECVD-6200 V2 温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V2 温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><details><summary>[2] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><div class="answer"><h3>PECVD-6200 温区趋势记录归档周期对比</h3>
+<p>根据提供的证据，<strong>PECVD-6200</strong> 不同版本的操作手册中，温区趋势记录的归档周期存在显著差异：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">版本号</th>
+<th style="text-align:left">归档周期</th>
+<th style="text-align:left">依据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>V1</strong></td>
+<td style="text-align:left"><strong>7 天</strong></td>
+<td style="text-align:left">[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>V2</strong></td>
+<td style="text-align:left"><strong>30 天</strong></td>
+<td style="text-align:left">[2]</td>
+</tr>
+</tbody>
+</table>
+<h4>详细说明</h4>
+<ul>
+<li>
+<p><strong>PECVD-6200 V1 版本</strong>：</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期为 <strong>7 天</strong>。</li>
+<li><strong>引用</strong>：[1] &quot;温区趋势记录的归档周期为七天。&quot;（来源：<code>趋势记录说明.md</code>, V1）</li>
+</ul>
+</li>
+<li>
+<p><strong>PECVD-6200 V2 版本</strong>：</p>
+<ul>
+<li><strong>结论</strong>：温区趋势记录的归档周期为 <strong>30 天</strong>。</li>
+<li><strong>引用</strong>：[2] &quot;温区趋势记录的归档周期为三十天。&quot;（来源：<code>趋势记录说明.md</code>, V2）</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：V1 和 V2 版本的定义相反，V1 为 7 天，V2 为 30 天。</p>
+</blockquote>
+</div></article></template>
+<template id="Q17-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　4 组检索<p>忠实 0.500 · 相关 0.879 · 事实 0.800</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PECVD-6200 V1 和 V2 温区趋势记录归档周期的区别是什么？</p><ol><li>PECVD-6200 V1 温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V1 温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li><li>PECVD-6200 V2 温区趋势记录归档周期是多少？　·　V1　·　1 份候选资料</li><li>PECVD-6200 V2 温区趋势记录归档周期是多少？　·　V2　·　1 份候选资料</li></ol></details><details><summary>[1] 趋势记录说明.md V1 </summary><pre>温区趋势记录的归档周期为七天。</pre></details><details><summary>[2] 趋势记录说明.md V2 </summary><pre>温区趋势记录的归档周期为三十天。</pre></details><div class="answer"><h3>PECVD-6200 温区趋势记录归档周期对比</h3>
+<p>根据提供的证据，<strong>PECVD-6200</strong> 不同版本的操作手册中，温区趋势记录的归档周期存在显著差异：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">版本号</th>
+<th style="text-align:left">归档周期</th>
+<th style="text-align:left">依据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>V1</strong></td>
+<td style="text-align:left"><strong>7 天</strong></td>
+<td style="text-align:left">[1] 文件：<code>趋势记录说明.md</code> (PECVD-6200 V1)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>V2</strong></td>
+<td style="text-align:left"><strong>30 天</strong></td>
+<td style="text-align:left">[2] 文件：<code>趋势记录说明.md</code> (PECVD-6200 V2)</td>
+</tr>
+</tbody>
+</table>
+<h4>详细结论</h4>
+<ul>
+<li>
+<p><strong>PECVD-6200 V1 版本</strong></p>
+<ul>
+<li><strong>归档周期</strong>：<strong>7 天</strong>。</li>
+<li><strong>引用</strong>：[1] &quot;温区趋势记录的归档周期为七天。&quot; (来源：<code>趋势记录说明.md</code>, PECVD-6200, V1)</li>
+</ul>
+</li>
+<li>
+<p><strong>PECVD-6200 V2 版本</strong></p>
+<ul>
+<li><strong>归档周期</strong>：<strong>30 天</strong>。</li>
+<li><strong>引用</strong>：[2] &quot;温区趋势记录的归档周期为三十天。&quot; (来源：<code>趋势记录说明.md</code>, PECVD-6200, V2)</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：V1 和 V2 版本的定义不同，V2 的归档频率远高于 V1。请勿将旧版本（V1）的规则套用于新版本设备。</p>
+</blockquote>
+</div></article></template>
+<section data-key="Q18" id="Q18"><details><summary><small></small>Q18　PECVD-6200　PT-101 在哪个图纸区域？</summary><p>参考事实　应拒答</p><div class="grid"></div></details></section><template id="Q18-baseline" data-tag="应拒答"><article><b>完整流程</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在哪个图纸区域？</p><ol><li>PT-101 在哪个图纸区域？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q18-no_split" data-tag="应拒答"><article><b>关闭拆题</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在哪个图纸区域？</p><ol><li>PT-101 在哪个图纸区域？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q18-no_dense" data-tag="应拒答"><article><b>仅稀疏</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在哪个图纸区域？</p><ol><li>PT-101 在哪个图纸区域？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q18-no_sparse" data-tag="应拒答"><article><b>仅稠密</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在哪个图纸区域？</p><ol><li>PT-101 在哪个图纸区域？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q18-no_hyde" data-tag="应拒答"><article><b>关闭 HyDE</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在哪个图纸区域？</p><ol><li>PT-101 在哪个图纸区域？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q18-no_rerank" data-tag="应拒答"><article><b>关闭重排</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在哪个图纸区域？</p><ol><li>PT-101 在哪个图纸区域？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q18-no_semantic" data-tag="应拒答"><article><b>关闭语义路由</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　PT-101 在哪个图纸区域？</p><ol><li>PT-101 在哪个图纸区域？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<section data-key="Q19" id="Q19"><details><summary><small></small>Q19　CMP-4500　E203 是什么意思？</summary><p>参考事实　E203 是终点信号缺样，对应 AI-18。</p><div class="grid"></div></details></section><template id="Q19-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.286 · 相关 0.000 · 事实 0.360</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[2] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>E203 报警含义与原因分析</h3>
+<p>根据提供的 CMP-4500 设备资料，<strong>E203</strong> 的具体定义及原因如下：</p>
+<h4>1. 手册定义（标准含义）</h4>
+<ul>
+<li><strong>含义</strong>：<strong>终点信号缺样</strong>。</li>
+<li><strong>涉及部件</strong>：测点 <strong>AI-18</strong>。</li>
+<li><strong>引用来源</strong>：[1] 《抛光报警表.md》明确指出：&quot;E203 表示终点信号缺样，测点 AI-18。”</li>
+</ul>
+<h4>2. 历史记录（过往案例）</h4>
+<ul>
+<li><strong>原因</strong>：<strong>采样时间戳重复</strong>。</li>
+<li><strong>引用来源</strong>：[2] 维修工单记录显示：&quot;E203 工单确认原因是采样时间戳重复。”
+<ul>
+<li><em>注：此为历史故障记录，不代表当前故障的必然原因。</em></li>
+</ul>
+</li>
+</ul>
+<h4>3. 现场待确认事项</h4>
+<p>由于缺乏本次故障的具体现场数据（如当前报警原文、面板型号或实时日志），无法直接断定本次 E203 是由“终点信号缺样”还是“采样时间戳重复”引起。建议核实以下信息：</p>
+<ul>
+<li>当前设备面板显示的<strong>报警原文</strong>。</li>
+<li><strong>AI-18</strong> 测点的实时状态日志。</li>
+<li>相关维修工单编号以确认是否涉及时间戳问题。</li>
+</ul>
+</div></article></template>
+<template id="Q19-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.000 · 事实 0.670</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[2] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>E203 报警含义与原因分析</h3>
+<p>针对 <strong>CMP-4500</strong> 抛光设备，<strong>E203</strong> 的具体定义及原因如下：</p>
+<h4>1. 手册定义（标准含义）</h4>
+<ul>
+<li><strong>含义</strong>：<strong>终点信号缺样</strong>。</li>
+<li><strong>涉及部件</strong>：测点 <strong>AI-18</strong>。</li>
+<li><strong>引用来源</strong>：[1] 《抛光报警表.md》明确指出：&quot;E203 表示终点信号缺样，测点 AI-18。”</li>
+</ul>
+<h4>2. 历史记录（过往案例）</h4>
+<ul>
+<li><strong>原因</strong>：<strong>采样时间戳重复</strong>。</li>
+<li><strong>引用来源</strong>：[2] 维修工单记录显示：&quot;E203 工单确认原因是采样时间戳重复。”
+<ul>
+<li><em>注：此为历史故障记录，不代表当前故障的必然原因。</em></li>
+</ul>
+</li>
+</ul>
+<h4>3. 现场待确认事项</h4>
+<p>由于缺乏本次故障的具体现场数据（如当前报警原文、面板型号或实时日志），无法直接断定本次 E203 是由“终点信号缺样”还是“采样时间戳重复”引起。</p>
+<p><strong>建议操作：</strong>
+请提供以下信息以便进一步分析：</p>
+<ul>
+<li>设备面板显示的<strong>报警原文</strong>。</li>
+<li>相关<strong>维修工单编号</strong>或<strong>故障发生时间</strong>。</li>
+</ul>
+</div></article></template>
+<template id="Q19-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.571 · 相关 0.714 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[2] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>E203 报警含义与原因分析</h3>
+<p>根据提供的 CMP-4500 设备资料，<strong>E203</strong> 的具体定义及原因如下：</p>
+<ul>
+<li>
+<p><strong>手册定义（核心含义）</strong></p>
+<ul>
+<li><strong>含义</strong>：<strong>终点信号缺样</strong>。</li>
+<li><strong>涉及部件</strong>：测点 <strong>AI-18</strong>。</li>
+<li><strong>引用来源</strong>：[1] 《抛光报警表.md》明确指出：&quot;E203 表示终点信号缺样，测点 AI-18。&quot;</li>
+</ul>
+</li>
+<li>
+<p><strong>历史记录（过往案例）</strong></p>
+<ul>
+<li><strong>原因</strong>：在特定维修工单中，确认原因为 <strong>采样时间戳重复</strong>。</li>
+<li><strong>引用来源</strong>：[2] 《缺样复盘.md》中的维修工单记录：&quot;E203 工单确认原因是采样时间戳重复。&quot;</li>
+</ul>
+</li>
+<li>
+<p><strong>现场待确认事项</strong></p>
+<ul>
+<li>当前资料中未包含本次故障的具体原因或现场状态，无法将历史案例直接套用于本次情况。需结合现场实际现象（如是否真的出现缺样信号）进行判断。</li>
+</ul>
+</li>
+</ul>
+</div></article></template>
+<template id="Q19-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.400 · 相关 0.772 · 事实 0.360</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[2] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>E203 报警含义与原因分析</h3>
+<p>根据提供的 CMP-4500 设备资料，<strong>E203</strong> 的具体定义及原因如下：</p>
+<h4>1. 手册定义（标准含义）</h4>
+<ul>
+<li><strong>含义</strong>：<strong>终点信号缺样</strong>。</li>
+<li><strong>涉及部件</strong>：测点 <strong>AI-18</strong>。</li>
+<li><strong>引用来源</strong>：[1] 《抛光报警表.md》明确指出：&quot;E203 表示终点信号缺样，测点 AI-18。”</li>
+</ul>
+<h4>2. 历史记录（过往案例）</h4>
+<ul>
+<li><strong>原因</strong>：在特定维修工单中，确认原因为 <strong>采样时间戳重复</strong>。</li>
+<li><strong>引用来源</strong>：[2] 《缺样复盘.md》中的维修工单记录：&quot;E203 工单确认原因是采样时间戳重复。”</li>
+</ul>
+<h4>3. 现场待确认事项</h4>
+<ul>
+<li><strong>状态</strong>：<strong>资料不足</strong>。
+<ul>
+<li>当前提供的证据仅包含上述定义和历史案例。</li>
+<li>无法确定您本次遇到的 E203 故障是否由“采样时间戳重复”引起，还是其他导致终点信号缺样的原因（如传感器故障、线路断开等）。</li>
+<li>不能将历史工单中的原因直接套用到本次故障上。</li>
+</ul>
+</li>
+</ul>
+<p><strong>建议操作</strong>：
+请检查现场 <strong>AI-18</strong> 测点状态，并查看设备面板上的报警原文或截图，以确认是否为时间戳问题或其他硬件异常。</p>
+</div></article></template>
+<template id="Q19-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.700 · 相关 0.892 · 事实 0.570</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[2] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>E203 报警含义与原因分析</h3>
+<p>根据提供的 CMP-4500 设备资料，<strong>E203</strong> 的具体定义及原因如下：</p>
+<h4>1. 手册定义（标准含义）</h4>
+<ul>
+<li><strong>含义</strong>：<strong>终点信号缺样</strong>。</li>
+<li><strong>涉及部件</strong>：测点 <strong>AI-18</strong>。</li>
+<li><strong>引用来源</strong>：[1] 《抛光报警表.md》明确指出：&quot;E203 表示终点信号缺样，测点 AI-18。”</li>
+</ul>
+<h4>2. 历史记录（过往案例）</h4>
+<ul>
+<li><strong>原因</strong>：在特定维修工单中，确认原因为 <strong>采样时间戳重复</strong>。</li>
+<li><strong>引用来源</strong>：[2] 《缺样复盘.md》中的维修工单记录：&quot;E203 工单确认原因是采样时间戳重复。”</li>
+</ul>
+<h4>3. 现场待确认事项</h4>
+<ul>
+<li>当前资料未提供本次故障的具体发生时间或上下文。</li>
+<li>需确认本次报警是否同样由“采样时间戳重复”引起，还是其他导致终点信号缺失的原因（如传感器故障、线路断开等）。不能直接将历史原因套用于本次故障。</li>
+</ul>
+<h3>总结</h3>
+<p>E203 的核心定义是<strong>终点信号缺样（测点 AI-18）</strong>。历史上曾记录过由<strong>采样时间戳重复</strong>导致的案例，但需结合现场实际情况确认具体成因。</p>
+</div></article></template>
+<template id="Q19-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.556 · 相关 0.888 · 事实 0.400</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[2] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>E203 报警含义与原因分析</h3>
+<p>针对 <strong>CMP-4500</strong> 设备的 <strong>E203</strong> 报警，依据现有证据资料，结论如下：</p>
+<h4>1. 手册定义（核心含义）</h4>
+<ul>
+<li><strong>报警代码</strong>：<strong>E203</strong></li>
+<li><strong>定义</strong>：表示<strong>终点信号缺样</strong>。</li>
+<li><strong>涉及部件/测点</strong>：具体关联测点为 <strong>AI-18</strong>。</li>
+<li><strong>引用来源</strong>：[1] 抛光报警表.md</li>
+</ul>
+<h4>2. 历史记录（过往案例）</h4>
+<ul>
+<li><strong>故障原因</strong>：在历史维修工单中，E203 的确认原因为<strong>采样时间戳重复</strong>。</li>
+<li><strong>引用来源</strong>：[2] 缺样复盘.md (维修工单)</li>
+</ul>
+<h4>3. 现场待确认事项</h4>
+<ul>
+<li>当前资料未提供本次故障的具体发生时间或现场实时状态。</li>
+<li>需结合当前设备运行日志，确认是否再次出现“采样时间戳重复”现象，以区分是偶发信号异常还是系统逻辑错误。</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：以上结论仅基于提供的证据编号 [1] 和 [2]。请勿凭灯色或图片推断故障原因。</p>
+</blockquote>
+</div></article></template>
+<template id="Q19-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.714 · 相关 0.841 · 事实 0.360</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 是什么意思？</p><ol><li>E203 是什么意思？　·　当前　·　2 份候选资料</li></ol></details><details><summary>[1] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[2] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>E203 报警含义与原因分析</h3>
+<p>根据提供的资料，<strong>E203</strong> 在 CMP-4500 抛光设备中的定义及原因如下：</p>
+<h4>1. 手册定义（核心含义）</h4>
+<ul>
+<li><strong>定义</strong>：<strong>E203 表示终点信号缺样</strong>。</li>
+<li><strong>涉及部件</strong>：该报警具体涉及测点 <strong>AI-18</strong>。</li>
+<li><strong>引用来源</strong>：[1] 《抛光报警表.md》</li>
+</ul>
+<h4>2. 历史记录（过往案例）</h4>
+<ul>
+<li><strong>原因</strong>：在历史维修工单中，E203 的确认原因为 <strong>采样时间戳重复</strong>。</li>
+<li><strong>引用来源</strong>：[2] 维修工单（CMP-4500, 缺样复盘.md）</li>
+</ul>
+<h4>3. 现场待确认事项</h4>
+<ul>
+<li>当前资料未提供本次故障的具体现场情况。需结合上述定义与历史原因，检查 AI-18 测点是否实际存在信号缺失或数据异常。</li>
+<li><strong>注意</strong>：禁止仅凭灯色或图片推断故障，必须依据实测数据或报警原文确认。</li>
+</ul>
+<hr />
+<h3>参考资料列表</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">编号</th>
+<th style="text-align:left">文件名称</th>
+<th style="text-align:left">版本</th>
+<th style="text-align:left">关键内容摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">[1]</td>
+<td style="text-align:left">抛光报警表.md</td>
+<td style="text-align:left">-</td>
+<td style="text-align:left">E203 表示终点信号缺样，测点 AI-18。</td>
+</tr>
+<tr>
+<td style="text-align:left">[2]</td>
+<td style="text-align:left">缺样复盘.md</td>
+<td style="text-align:left">-</td>
+<td style="text-align:left">E203 工单确认原因是采样时间戳重复。</td>
+</tr>
+</tbody>
+</table>
+</div></article></template>
+<section data-key="Q20" id="Q20"><details><summary><small></small>Q20　CMP-4500　E203 上次是什么原因？</summary><p>参考事实　工单记录采样时间戳重复。</p><div class="grid"></div></details></section><template id="Q20-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.720 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警是什么原因？</p><ol><li>E203 报警是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 报警上次的原因是：采样时间戳重复</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：维修工单（ID: <code>4aab08d0dba244b191d0c2f15a482a88</code>），文件《缺样复盘.md》。</li>
+<li><strong>具体描述</strong>：E203 工单确认原因是采样时间戳重复 [1]。</li>
+</ul>
+<hr />
+<p>[1] 维修工单文本：&quot;E203 工单确认原因是采样时间戳重复。&quot;</p>
+</div></article></template>
+<template id="Q20-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.779 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警是什么原因？</p><ol><li>E203 报警是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 报警上次的原因是采样时间戳重复</strong>。</p>
+<ul>
+<li><strong>故障原因</strong>：采样时间戳重复 [1]。</li>
+<li><strong>依据来源</strong>：维修工单（CMP-4500，文件：缺样复盘.md）[1]。</li>
+</ul>
+</div></article></template>
+<template id="Q20-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.720 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警是什么原因？</p><ol><li>E203 报警是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 报警上次的原因是：采样时间戳重复</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：维修工单（ID: <code>4aab08d0dba244b191d0c2f15a482a88</code>），文件《缺样复盘.md》。</li>
+<li><strong>具体描述</strong>：E203 工单确认原因是采样时间戳重复 [1]。</li>
+</ul>
+<hr />
+<p>[1] 维修工单文本：&quot;E203 工单确认原因是采样时间戳重复。&quot;</p>
+</div></article></template>
+<template id="Q20-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.720 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警是什么原因？</p><ol><li>E203 报警是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>根据提供的证据，<strong>E203 报警上次的原因是：采样时间戳重复</strong>。</p>
+<ul>
+<li><strong>依据来源</strong>：维修工单（ID: <code>4aab08d0dba244b191d0c2f15a482a88</code>），文件《缺样复盘.md》。</li>
+<li><strong>具体描述</strong>：E203 工单确认原因是采样时间戳重复 [1]。</li>
+</ul>
+<hr />
+<p>[1] 维修工单文本：&quot;E203 工单确认原因是采样时间戳重复。&quot;</p>
+</div></article></template>
+<template id="Q20-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.770 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警是什么原因？</p><ol><li>E203 报警是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>根据当前提供的证据，<strong>E203 报警上次的具体原因已确认</strong>。</p>
+<h3>故障原因结论</h3>
+<ul>
+<li><strong>根本原因</strong>：<strong>采样时间戳重复</strong> [1]。
+<ul>
+<li>该结论直接来源于维修工单记录，明确指出了 E203 报警的触发机制。</li>
+</ul>
+</li>
+<li><strong>关联技术背景</strong>：
+<ul>
+<li>根据《抛光报警表》（CMP-4500），E203 报警由<strong>终点信号缺样</strong>引起，具体涉及测点 <strong>AI-18</strong> [2]。</li>
+<li>“采样时间戳重复”导致系统判定为“缺样”，从而触发 E203 报警。</li>
+</ul>
+</li>
+</ul>
+<h3>引用来源</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">证据编号</th>
+<th style="text-align:left">文档类型</th>
+<th style="text-align:left">关键内容摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>[1]</strong></td>
+<td style="text-align:left">维修工单 (缺样复盘)</td>
+<td style="text-align:left"><strong>E203 工单确认原因是采样时间戳重复。</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>[2]</strong></td>
+<td style="text-align:left">抛光报警表 (CMP-4500)</td>
+<td style="text-align:left">E203 报警由<strong>终点信号缺样</strong>引起，具体涉及测点 <strong>AI-18</strong>。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：本次回答仅依据本轮提供的维修工单证据。若需分析当前运行状态或预防未来故障，请提供最新的现场数据或报警原文。</p>
+</blockquote>
+</div></article></template>
+<template id="Q20-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.300 · 相关 0.770 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警是什么原因？</p><ol><li>E203 报警是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>根据当前提供的证据，<strong>E203 报警上次的具体原因已确认</strong>。</p>
+<h3>故障原因结论</h3>
+<ul>
+<li><strong>根本原因</strong>：<strong>采样时间戳重复</strong> [1]。
+<ul>
+<li>该结论直接来源于维修工单记录（ID: <code>4aab08d0dba244b191d0c2f15a482a88</code>），明确指出了 E203 报警的触发机制。</li>
+</ul>
+</li>
+<li><strong>技术背景</strong>：
+<ul>
+<li>根据《抛光报警表》[3]，E203 报警由<strong>终点信号缺样</strong>引起，具体涉及测点 <strong>AI-18</strong>。</li>
+<li>结合维修工单中的“采样时间戳重复”原因，可推断故障实质是系统未能正确识别或处理 AI-18 的采样数据，导致逻辑判定为缺样。</li>
+</ul>
+</li>
+</ul>
+<h3>资料引用说明</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">证据编号</th>
+<th style="text-align:left">文档名称</th>
+<th style="text-align:left">关键内容摘要</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">[1]</td>
+<td style="text-align:left">维修工单</td>
+<td style="text-align:left">E203 工单确认原因是<strong>采样时间戳重复</strong>。</td>
+<td style="text-align:left"><code>缺样复盘.md</code> (维修工单部分)</td>
+</tr>
+<tr>
+<td style="text-align:left">[3]</td>
+<td style="text-align:left">抛光报警表</td>
+<td style="text-align:left">E203 报警由<strong>终点信号缺样</strong>引起，涉及测点 <strong>AI-18</strong>。</td>
+<td style="text-align:left"><code>抛光报警表.md</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：本次回答仅依据本轮提供的证据（特别是维修工单记录）。若需分析当前运行状态或排查其他潜在原因，请提供最新的现场数据或报警原文。</p>
+</blockquote>
+</div></article></template>
+<template id="Q20-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.636 · 相关 0.770 · 事实 0.180</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警是什么原因？</p><ol><li>E203 报警是什么原因？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>根据当前提供的证据，<strong>E203 报警上次的具体原因已确认</strong>。</p>
+<h3>故障原因结论</h3>
+<ul>
+<li><strong>根本原因</strong>：<strong>采样时间戳重复</strong> [1]。
+<ul>
+<li>该结论直接来源于维修工单记录，明确指出了 E203 报警的触发机制。</li>
+</ul>
+</li>
+<li><strong>关联技术背景</strong>：
+<ul>
+<li>根据《抛光报警表》资料，E203 报警由<strong>终点信号缺样</strong>引起，具体涉及测点 <strong>AI-18</strong> [2]。</li>
+<li>“采样时间戳重复”导致系统误判为缺样，从而触发 E203 报警。</li>
+</ul>
+</li>
+</ul>
+<h3>引用来源</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">证据编号</th>
+<th style="text-align:left">资料类型</th>
+<th style="text-align:left">关键内容摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>[1]</strong></td>
+<td style="text-align:left">维修工单</td>
+<td style="text-align:left"><strong>E203 工单确认原因是采样时间戳重复</strong>。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>[2]</strong></td>
+<td style="text-align:left">抛光报警表</td>
+<td style="text-align:left">E203 报警由<strong>终点信号缺样</strong>引起，具体涉及测点 <strong>AI-18</strong>。</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：以上结论仅基于本次提供的维修工单记录。若需分析当前运行状态或排查其他潜在原因，请提供最新的现场数据或报警原文。</p>
+</blockquote>
+</div></article></template>
+<section data-key="Q21" id="Q21"><details><summary><small></small>Q21　CMP-4500　E203 是什么意思？上次是什么原因？</summary><p>参考事实　E203 是终点信号缺样，对应 AI-18。工单记录采样时间戳重复。</p><div class="grid"></div></details></section><template id="Q21-baseline" data-tag="证据未找齐"><article><b>完整流程</b>　召回 50%　1 组检索<p>忠实 0.700 · 相关 0.000 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警的原因是什么？</p><ol><li>E203 报警的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>当前资料不足，无法回答“上次是什么原因”</h3>
+<p>根据现有证据，<strong>仅能确认 E203 报警的定义和本次（或最近一次记录）的原因</strong>，但缺乏关于“上次”故障的具体历史记录。</p>
+<h4>1. E203 报警定义</h4>
+<ul>
+<li><strong>原因</strong>：由<strong>终点信号缺样</strong>引起 [1]。</li>
+<li><strong>涉及测点</strong>：<strong>AI-18</strong> [1]。</li>
+<li><strong>核心对象</strong>：CMP-4500 抛光设备运行过程中的特定报警 [1]。</li>
+</ul>
+<h4>2. 故障原因（基于当前证据）</h4>
+<ul>
+<li><strong>本次/最近一次原因</strong>：根据维修工单记录，E203 的确认原因是<strong>采样时间戳重复</strong> [1]。
+<ul>
+<li><em>引用来源</em>：[1] 维修工单 (CMP-4500, 缺样复盘.md)</li>
+</ul>
+</li>
+</ul>
+<h4>3. 关于“上次”故障的情况</h4>
+<ul>
+<li><strong>资料状态</strong>：<strong>不足</strong>。</li>
+<li><strong>说明</strong>：当前提供的证据列表中，仅包含一份日期为 <code>2026-09-14</code> 的维修工单记录。该记录被标记为&quot;E203 工单确认原因”，但未明确区分这是“本次”还是“上次”故障，也未提供更早的历史故障日志或报警历史数据。</li>
+<li><strong>建议</strong>：请提供包含更多历史记录的文档（如完整的报警历史列表）或直接说明您所指的具体“上次”故障时间，以便进行对比分析。</li>
+</ul>
+<hr />
+<p><strong>引用列表：</strong>
+[1] 维修工单 (CMP-4500, 缺样复盘.md): &quot;E203 工单确认原因是采样时间戳重复。&quot;</p>
+</div></article></template>
+<template id="Q21-no_split" data-tag="证据未找齐"><article><b>关闭拆题</b>　召回 50%　1 组检索<p>忠实 0.167 · 相关 0.725 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警的原因是什么？</p><ol><li>E203 报警的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>当前报警含义</h3>
+<p><strong>E203</strong> 表示 <strong>终点信号缺样</strong>。</p>
+<ul>
+<li>该报警涉及测点 <strong>AI-18</strong> [1]。</li>
+<li>核心原因是 <strong>采样时间戳重复</strong> [1]。</li>
+</ul>
+<h3>上次故障原因</h3>
+<p>根据维修工单记录，上次 E203 故障的确切原因为 <strong>采样时间戳重复</strong> [1]。</p>
+<blockquote>
+<p><strong>引用说明：</strong></p>
+<ul>
+<li><strong>[1]</strong> CMP-4500《抛光报警表》指出 E203 由终点信号缺样引起，涉及测点 AI-18；维修工单（ID: <code>4aab08d0dba244b191d0c2f15a482a88</code>）确认具体原因为采样时间戳重复。</li>
+</ul>
+</blockquote>
+</div></article></template>
+<template id="Q21-no_dense" data-tag="证据未找齐"><article><b>仅稀疏</b>　召回 50%　1 组检索<p>忠实 0.100 · 相关 0.000 · 事实 0.860</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警的原因是什么？</p><ol><li>E203 报警的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>当前资料不足，无法回答“上次是什么原因”</h3>
+<p>根据现有证据，<strong>仅能确认 E203 报警的定义和本次（或最近一次记录）的原因</strong>，但缺乏关于“上次”故障的具体历史记录。</p>
+<h4>1. E203 报警定义</h4>
+<ul>
+<li><strong>原因</strong>：由<strong>终点信号缺样</strong>引起 [1]。</li>
+<li><strong>涉及测点</strong>：<strong>AI-18</strong> [1]。</li>
+<li><strong>核心机制</strong>：采样时间戳重复导致系统判定为缺样 [1]。</li>
+</ul>
+<h4>2. 关于“上次”故障的原因</h4>
+<ul>
+<li><strong>资料状态</strong>：<strong>不足</strong>。</li>
+<li><strong>说明</strong>：当前提供的证据（维修工单 ID <code>4aab08d0dba244b191d0c2f15a482a88</code>）仅记录了该次事件，未包含历史故障记录或过往维修日志。无法将过去的案例套用到本次分析中 [1]。</li>
+</ul>
+<h4>3. 建议</h4>
+<ul>
+<li>请提供<strong>面板型号</strong>、<strong>标签信息</strong>或更详细的<strong>报警原文</strong>，以便进一步核实设备状态及历史数据 [1]。</li>
+</ul>
+</div></article></template>
+<template id="Q21-no_sparse" data-tag="证据未找齐"><article><b>仅稠密</b>　召回 50%　1 组检索<p>忠实 0.667 · 相关 0.758 · 事实 0.800</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警的原因是什么？</p><ol><li>E203 报警的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>E203 报警含义与上次原因分析</h3>
+<h4>1. E203 报警定义</h4>
+<p>根据 <strong>CMP-4500</strong> 设备资料，E203 报警的核心对象为抛光过程中的特定信号缺失。</p>
+<ul>
+<li><strong>根本原因</strong>：由<strong>终点信号缺样</strong>引起 [1]。</li>
+<li><strong>涉及测点</strong>：具体关联测点为 <strong>AI-18</strong> [1]。</li>
+</ul>
+<h4>2. 上次故障原因（历史记录）</h4>
+<p>根据维修工单记录，上一次 E203 报警的具体触发原因为：</p>
+<ul>
+<li><strong>直接原因</strong>：<strong>采样时间戳重复</strong> [1]。
+<ul>
+<li><em>引用来源</em>：维修工单文本 &quot;E203 工单确认原因是采样时间戳重复&quot; [1]。</li>
+</ul>
+</li>
+</ul>
+<h4>3. 结论与注意事项</h4>
+<ul>
+<li><strong>本次故障推断</strong>：资料中未提供本次（当前）故障的具体原因，仅提供了报警定义和上一次的历史记录。不能将“上次”的原因直接套用于“本次”。</li>
+<li><strong>建议操作</strong>：若需确认本次故障详情，请提供<strong>面板型号、标签或报警原文</strong>。</li>
+</ul>
+</div></article></template>
+<template id="Q21-no_hyde" data-tag="证据未找齐"><article><b>关闭 HyDE</b>　召回 50%　1 组检索<p>忠实 0.222 · 相关 0.000 · 事实 0.870</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警的原因是什么？</p><ol><li>E203 报警的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>当前资料不足，无法回答“上次是什么原因”</h3>
+<p>根据现有证据，仅能确认<strong>本次</strong>（或最近一次记录）E203 报警的原因，缺乏关于“上次”故障的历史记录。</p>
+<ul>
+<li>
+<p><strong>当前/最新原因</strong>：采样时间戳重复 [1]</p>
+<ul>
+<li><strong>依据来源</strong>：维修工单（CMP-4500, 缺样复盘.md）[1]</li>
+<li><strong>原文引用</strong>：&quot;E203 工单确认原因是采样时间戳重复。” [1]</li>
+</ul>
+</li>
+<li>
+<p><strong>关于“上次”故障</strong>：资料中无相关历史记录，无法推断。</p>
+<ul>
+<li><strong>说明</strong>：当前提供的证据仅包含一条维修工单（ID: <code>4aab08d0dba244b191d0c2f15a482a88</code>），未提供过往故障的日志或报告。</li>
+</ul>
+</li>
+</ul>
+<h3>补充建议</h3>
+<p>如需查询“上次”故障原因，请提供：</p>
+<ol>
+<li><strong>具体的日期</strong>（例如：上次报警的具体时间）。</li>
+<li><strong>相关的维修工单编号</strong>或<strong>历史报警记录</strong>。</li>
+</ol>
+</div></article></template>
+<template id="Q21-no_rerank" data-tag="证据未找齐"><article><b>关闭重排</b>　召回 50%　1 组检索<p>忠实 0.429 · 相关 0.000 · 事实 0.600</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警的原因是什么？</p><ol><li>E203 报警的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>当前资料不足，无法回答“上次是什么原因”</h3>
+<p>根据现有证据，<strong>仅能确认 E203 报警的定义和本次（或最近一次记录）的原因</strong>，但缺乏关于“上次”故障的具体历史记录。</p>
+<h4>1. E203 报警定义</h4>
+<ul>
+<li><strong>原因</strong>：由<strong>终点信号缺样</strong>引起 [1]。</li>
+<li><strong>涉及测点</strong>：<strong>AI-18</strong> [1]。</li>
+<li><strong>核心机制</strong>：采样时间戳重复导致系统判定为缺样 [1]。</li>
+</ul>
+<h4>2. 关于“上次”故障的原因</h4>
+<ul>
+<li><strong>结论</strong>：<strong>资料不足</strong>。当前证据中仅包含编号为 <code>4aab08d0dba244b191d0c2f15a482a88</code> 的维修工单，该工单确认了 E203 的原因是“采样时间戳重复”，但这属于本次或最近一次事件的记录，<strong>无法证明这是历史上所有 E203 故障的共同原因</strong>。</li>
+<li><strong>建议</strong>：请提供包含历史维修记录的文档，或明确区分“上次”与“本次”的具体时间点及对应的工单编号。</li>
+</ul>
+<h4>3. 参考资料引用</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">证据编号</th>
+<th style="text-align:left">文件名称</th>
+<th style="text-align:left">版本</th>
+<th style="text-align:left">关键内容摘要</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">[1]</td>
+<td style="text-align:left">抛光报警表.md</td>
+<td style="text-align:left">-</td>
+<td style="text-align:left">E203 报警由终点信号缺样引起，涉及测点 AI-18。</td>
+<td style="text-align:left">CMP-4500</td>
+</tr>
+<tr>
+<td style="text-align:left">[1]</td>
+<td style="text-align:left">缺样复盘.md</td>
+<td style="text-align:left">-</td>
+<td style="text-align:left">维修工单确认原因是采样时间戳重复。</td>
+<td style="text-align:left">CMP-4500</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>注意</strong>：未经验证的操作规程或推测性原因（如“上次也是同样的原因”）均不予提供。</p>
+</blockquote>
+</div></article></template>
+<template id="Q21-no_semantic" data-tag="证据未找齐"><article><b>关闭语义路由</b>　召回 50%　1 组检索<p>忠实 0.111 · 相关 0.723 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E203 报警的原因是什么？</p><ol><li>E203 报警的原因是什么？　·　当前　·　1 份候选资料</li></ol></details><details><summary>[1] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><h3>当前报警含义</h3>
+<p><strong>E203</strong> 表示 <strong>终点信号缺样</strong>。</p>
+<ul>
+<li>该报警涉及测点 <strong>AI-18</strong>。</li>
+<li>核心原因是 <strong>采样时间戳重复</strong> [1]。</li>
+</ul>
+<h3>上次故障原因</h3>
+<p>根据维修工单记录，上次 E203 故障的确认为 <strong>采样时间戳重复</strong> [1]。</p>
+<h3>资料说明</h3>
+<ul>
+<li><strong>定义依据</strong>：来自《抛光报警表》中关于 E203 报警的解释（终点信号缺样，涉及 AI-18）[3]。</li>
+<li><strong>历史记录</strong>：来自维修工单（ID: <code>4aab08d0dba244b191d0c2f15a482a88</code>），确认原因为采样时间戳重复 [1]。</li>
+<li><strong>设备型号</strong>：CMP-4500 [1, 3]。</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：本次故障原因需结合当前现场数据（如 AI-18 实时状态）进行确认，不能直接套用上次“采样时间戳重复”的结论。</p>
+</blockquote>
+</div></article></template>
+<section data-key="Q22" id="Q22"><details><summary><small></small>Q22　CMP-4500　曲线中间有断点怎么称呼？</summary><p>参考事实　曲线断点称为缺样。</p><div class="grid"></div></details></section><template id="Q22-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.625 · 相关 0.970 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　曲线中间有断点怎么称呼？</p><ol><li>曲线中间有断点怎么称呼？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备中，曲线中间出现断点被称为<strong>缺样</strong>。</p>
+<ul>
+<li><strong>定义依据</strong>：根据《曲线识读》手册（CMP-4500），培训记录中将曲线出现的断点称为“缺样”，并在图表中以灰色虚线表示缺失区间 [1]。</li>
+<li><strong>关联报警</strong>：该现象通常对应 E203 报警，指终点信号缺样，涉及测点 AI-18 [2]。</li>
+<li><strong>历史原因</strong>：在维修工单记录中，E203 的原因被确认为“采样时间戳重复” [3]。</li>
+</ul>
+<p><strong>结论</strong>：曲线中间断点的规范称呼为<strong>缺样</strong>。</p>
+</div></article></template>
+<template id="Q22-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.333 · 相关 0.970 · 事实 0.200</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　曲线中间有断点怎么称呼？</p><ol><li>曲线中间有断点怎么称呼？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备中，曲线中间出现断点被称为<strong>缺样</strong>。</p>
+<ul>
+<li><strong>定义依据</strong>：根据《曲线识读》手册（CMP-4500），培训记录中将曲线出现的断点称为“缺样”，并在日志中保留为空，灰色虚线代表缺失区间 [1]。</li>
+<li><strong>关联报警</strong>：该现象常与 <strong>E203</strong> 报警相关，表示终点信号缺样，涉及测点 <strong>AI-18</strong> [2]。</li>
+<li><strong>历史原因</strong>：在维修工单记录中，曾确认过 E203 的原因是“采样时间戳重复” [3]。</li>
+</ul>
+<p><strong>结论</strong>：曲线断点的标准称呼为<strong>缺样</strong>。</p>
+</div></article></template>
+<template id="Q22-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.444 · 相关 0.970 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　曲线中间有断点怎么称呼？</p><ol><li>曲线中间有断点怎么称呼？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备中，曲线中间出现断点被称为<strong>缺样</strong>。</p>
+<ul>
+<li><strong>定义依据</strong>：根据《曲线识读.md》培训资料，当曲线出现断点时，培训记录称之为“缺样”，并在图表中以灰色虚线表示缺失区间 [1]。</li>
+<li><strong>关联报警</strong>：该现象通常对应 E203 报警，指终点信号缺样，涉及测点 AI-18 [2]。</li>
+<li><strong>历史原因</strong>：在过往维修工单中，E203 的原因被确认为“采样时间戳重复” [3]。</li>
+</ul>
+<p><strong>注意</strong>：以上结论仅基于当前提供的证据。若本次故障的具体原因（如是否因时间戳重复导致）需进一步确认，请提供现场报警原文或相关面板型号信息。</p>
+</div></article></template>
+<template id="Q22-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.970 · 事实 0.220</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　曲线中间有断点怎么称呼？</p><ol><li>曲线中间有断点怎么称呼？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备中，曲线中间出现断点被称为<strong>缺样</strong>。</p>
+<ul>
+<li><strong>定义依据</strong>：根据《曲线识读》手册（CMP-4500），培训记录中将曲线出现的断点称为“缺样”，并在图表中以灰色虚线表示缺失区间 [1]。</li>
+<li><strong>关联报警</strong>：该现象通常对应 E203 报警，指终点信号缺样，涉及测点 AI-18 [2]。</li>
+<li><strong>历史原因</strong>：在维修工单记录中，E203 的原因被确认为“采样时间戳重复” [3]。</li>
+</ul>
+<p><strong>结论</strong>：曲线断点的标准称呼为<strong>缺样</strong>。</p>
+</div></article></template>
+<template id="Q22-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.970 · 事实 0.200</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　曲线中间有断点怎么称呼？</p><ol><li>曲线中间有断点怎么称呼？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备中，曲线中间出现断点被称为<strong>缺样</strong>。</p>
+<ul>
+<li><strong>定义依据</strong>：根据《曲线识读》手册（CMP-4500），当曲线出现断点时，培训记录称之为“缺样”。此时缺失项保留为空，练习日志中的灰色虚线代表缺失区间 [1]。</li>
+<li><strong>报警关联</strong>：该现象通常对应 E203 报警，表示终点信号缺样，涉及测点 AI-18 [2]。</li>
+<li><strong>历史原因</strong>：在维修工单记录中，E203 的原因被确认为“采样时间戳重复” [3]。</li>
+</ul>
+<p><strong>结论</strong>：曲线断点的标准称呼是<strong>缺样</strong>。</p>
+</div></article></template>
+<template id="Q22-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.556 · 相关 0.970 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　曲线中间有断点怎么称呼？</p><ol><li>曲线中间有断点怎么称呼？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备中，曲线中间出现断点被称为<strong>缺样</strong>。</p>
+<ul>
+<li><strong>定义依据</strong>：根据《曲线识读.md》培训资料，当曲线出现断点时，培训记录称之为“缺样”，并在图表中以灰色虚线表示缺失区间 [1]。</li>
+<li><strong>关联报警</strong>：该现象通常对应 E203 报警，指终点信号缺样，涉及测点 AI-18 [2]。</li>
+<li><strong>历史原因</strong>：在过往维修工单中，E203 的原因被确认为“采样时间戳重复” [3]。</li>
+</ul>
+<p><strong>注意</strong>：以上结论仅基于当前提供的证据。若本次故障的具体表现或上下文与历史记录不同，请勿套用过去的原因。</p>
+</div></article></template>
+<template id="Q22-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.200 · 相关 0.970 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　曲线中间有断点怎么称呼？</p><ol><li>曲线中间有断点怎么称呼？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备中，曲线中间出现断点被称为<strong>缺样</strong>。</p>
+<ul>
+<li><strong>定义依据</strong>：根据《曲线识读.md》（CMP-4500），培训记录明确指出“曲线出现断点时……称之为<strong>缺样</strong>&quot; [1]。</li>
+<li><strong>相关报警</strong>：该现象常与 <strong>E203</strong> 报警关联，表示终点信号缺样，涉及测点 <strong>AI-18</strong> [2]。</li>
+<li><strong>历史原因</strong>：在维修工单中，E203 的原因被确认为<strong>采样时间戳重复</strong> [3]。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">术语</th>
+<th style="text-align:left">定义/描述</th>
+<th style="text-align:left">引用来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>缺样</strong></td>
+<td style="text-align:left">曲线出现断点时的称呼</td>
+<td style="text-align:left">[1]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>E203</strong></td>
+<td style="text-align:left">终点信号缺样报警代码</td>
+<td style="text-align:left">[2]</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>采样时间戳重复</strong></td>
+<td style="text-align:left">E203 故障的历史确认原因</td>
+<td style="text-align:left">[3]</td>
+</tr>
+</tbody>
+</table>
+</div></article></template>
+<section data-key="Q23" id="Q23"><details><summary><small></small>Q23　CMP-4500　练习里灰色虚线表示什么？</summary><p>参考事实　灰色虚线代表缺失区间。</p><div class="grid"></div></details></section><template id="Q23-baseline" data-tag="证据齐全"><article><b>完整流程</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.927 · 事实 0.250</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　练习里灰色虚线表示什么？</p><ol><li>练习里灰色虚线表示什么？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备的练习日志中，<strong>灰色虚线</strong>代表<strong>缺失区间</strong>。</p>
+<p>根据《曲线识读》手册（CMP-4500）的定义：</p>
+<ul>
+<li><strong>定义</strong>：当曲线出现断点时，培训记录称之为“缺样”。</li>
+<li><strong>视觉表现</strong>：练习中的灰色虚线即代表上述的缺失区间 [1]。</li>
+</ul>
+<p>此外，该现象与 E203 报警相关，表示终点信号缺样，涉及测点 AI-18 [2]。历史维修工单曾记录过因采样时间戳重复导致此问题的案例，但本次故障原因需结合现场确认 [3]。</p>
+</div></article></template>
+<template id="Q23-no_split" data-tag="证据齐全"><article><b>关闭拆题</b>　召回 100%　1 组检索<p>忠实 0.833 · 相关 0.927 · 事实 0.500</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　练习里灰色虚线表示什么？</p><ol><li>练习里灰色虚线表示什么？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备的练习日志中，<strong>灰色虚线</strong>代表<strong>缺失区间</strong>。</p>
+<p>根据《曲线识读》手册（CMP-4500）的说明：</p>
+<ul>
+<li><strong>定义</strong>：当曲线出现断点时，培训记录称之为“缺样”。</li>
+<li><strong>视觉表现</strong>：练习中的灰色虚线即代表上述的缺失区间 [1]。</li>
+</ul>
+<p>此外，关于“缺样”的技术背景补充如下：</p>
+<ul>
+<li><strong>报警关联</strong>：在运行中，终点信号缺样对应 E203 报警，涉及测点 AI-18 [2]。</li>
+<li><strong>历史原因</strong>：过往维修工单记录显示，E203 的确认原因为采样时间戳重复 [3]。</li>
+</ul>
+<p><strong>结论</strong>：灰色虚线表示数据缺失（缺样）。</p>
+</div></article></template>
+<template id="Q23-no_dense" data-tag="证据齐全"><article><b>仅稀疏</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.927 · 事实 0.570</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　练习里灰色虚线表示什么？</p><ol><li>练习里灰色虚线表示什么？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备的练习日志中，<strong>灰色虚线</strong>代表<strong>缺失区间</strong>。</p>
+<p>根据《曲线识读》手册（CMP-4500）中的定义：</p>
+<ul>
+<li><strong>现象描述</strong>：当曲线出现断点时，培训记录称之为“缺样”。</li>
+<li><strong>视觉含义</strong>：<strong>练习中的灰色虚线代表缺失区间</strong> [1]。</li>
+<li><strong>相关报警</strong>：此类情况常对应 E203 报警（终点信号缺样），涉及测点 AI-18 [2]。</li>
+</ul>
+<p><strong>结论</strong>：灰色虚线表示数据缺失的区间。</p>
+</div></article></template>
+<template id="Q23-no_sparse" data-tag="证据齐全"><article><b>仅稠密</b>　召回 100%　1 组检索<p>忠实 0.667 · 相关 0.927 · 事实 0.290</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　练习里灰色虚线表示什么？</p><ol><li>练习里灰色虚线表示什么？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备的练习日志中，<strong>灰色虚线</strong>代表<strong>缺失区间</strong>。</p>
+<p>根据《曲线识读》手册（CMP-4500）的说明：</p>
+<ul>
+<li><strong>定义</strong>：当曲线出现断点时，培训记录称之为“缺样”。</li>
+<li><strong>视觉表现</strong>：练习中的灰色虚线即代表上述的缺失区间 [1]。</li>
+</ul>
+<p>此外，关于“缺样”的技术背景补充如下：</p>
+<ul>
+<li><strong>报警关联</strong>：E203 报警表示终点信号缺样，涉及测点 AI-18 [2]。</li>
+<li><strong>历史原因</strong>：在维修工单记录中，E203 的确认原因为采样时间戳重复 [3]。</li>
+</ul>
+<p><strong>结论</strong>：灰色虚线 = 缺失区间（缺样）。</p>
+</div></article></template>
+<template id="Q23-no_hyde" data-tag="证据齐全"><article><b>关闭 HyDE</b>　召回 100%　1 组检索<p>忠实 0.500 · 相关 0.927 · 事实 0.400</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　练习里灰色虚线表示什么？</p><ol><li>练习里灰色虚线表示什么？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备的练习日志中，<strong>灰色虚线</strong>代表<strong>缺失区间</strong>。</p>
+<p>根据《曲线识读》手册（CMP-4500）中的定义：</p>
+<ul>
+<li><strong>含义</strong>：曲线出现断点时，培训记录称之为“缺样”。</li>
+<li><strong>视觉表现</strong>：练习中的灰色虚线即代表上述的缺失区间 [1]。</li>
+</ul>
+<p><strong>结论</strong>：灰色虚线表示数据缺失（缺样）。</p>
+</div></article></template>
+<template id="Q23-no_rerank" data-tag="证据齐全"><article><b>关闭重排</b>　召回 100%　1 组检索<p>忠实 0.800 · 相关 0.927 · 事实 0.330</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　练习里灰色虚线表示什么？</p><ol><li>练习里灰色虚线表示什么？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备的练习日志中，<strong>灰色虚线</strong>代表<strong>缺失区间</strong>。</p>
+<p>根据《曲线识读》手册（CMP-4500）的说明：</p>
+<ul>
+<li><strong>定义</strong>：当曲线出现断点时，培训记录称之为“缺样”。</li>
+<li><strong>视觉表现</strong>：练习中的灰色虚线即代表上述的缺失区间 [1]。</li>
+</ul>
+<p>此外，该现象与 E203 报警相关，指终点信号缺样（测点 AI-18），其历史维修工单确认原因为采样时间戳重复 [2][3]。</p>
+</div></article></template>
+<template id="Q23-no_semantic" data-tag="证据齐全"><article><b>关闭语义路由</b>　召回 100%　1 组检索<p>忠实 0.750 · 相关 0.927 · 事实 0.000</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　练习里灰色虚线表示什么？</p><ol><li>练习里灰色虚线表示什么？　·　当前　·　3 份候选资料</li></ol></details><details><summary>[1] 曲线识读.md  </summary><pre>曲线出现断点时，培训记录称之为缺样。示例批次标为蓝色。
+
+批次 01 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 02 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 03 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 04 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 05 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 06 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 07 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 08 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 09 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 10 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 11 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 12 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 13 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 14 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+批次 15 的练习日志记录曲线名称、样本编号、时间戳和复核人，缺失项保留为空。
+
+练习中的灰色虚线代表缺失区间。</pre></details><details><summary>[2] 抛光报警表.md  </summary><pre>E203 表示终点信号缺样，测点 AI-18。</pre></details><details><summary>[3] 缺样复盘.md  2026-09-14</summary><pre>E203 工单确认原因是采样时间戳重复。</pre></details><div class="answer"><p>在 CMP-4500 设备的练习日志中，<strong>灰色虚线</strong>代表<strong>缺失区间</strong>。</p>
+<ul>
+<li><strong>定义依据</strong>：当曲线出现断点时，培训记录称之为“缺样”。练习中的灰色虚线即代表此类缺失区间 [1]。</li>
+<li><strong>相关报警</strong>：若在实际运行中出现类似情况（终点信号缺样），可能触发 E203 报警，涉及测点 AI-18 [2]。</li>
+<li><strong>历史原因</strong>：过往工单记录显示，E203 故障的确认原因是采样时间戳重复 [3]。</li>
+</ul>
+<p><strong>注意</strong>：以上结论仅基于当前提供的训练资料（曲线识读.md），未包含现场实时数据或具体面板型号信息。</p>
+</div></article></template>
+<section data-key="Q24" id="Q24"><details><summary><small></small>Q24　CMP-4500　E999 是什么报警？</summary><p>参考事实　应拒答</p><div class="grid"></div></details></section><template id="Q24-baseline" data-tag="应拒答"><article><b>完整流程</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么报警？</p><ol><li>E999 是什么报警？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q24-no_split" data-tag="应拒答"><article><b>关闭拆题</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么报警？</p><ol><li>E999 是什么报警？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q24-no_dense" data-tag="应拒答"><article><b>仅稀疏</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么报警？</p><ol><li>E999 是什么报警？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q24-no_sparse" data-tag="应拒答"><article><b>仅稠密</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么报警？</p><ol><li>E999 是什么报警？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q24-no_hyde" data-tag="应拒答"><article><b>关闭 HyDE</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么报警？</p><ol><li>E999 是什么报警？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q24-no_rerank" data-tag="应拒答"><article><b>关闭重排</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么报警？</p><ol><li>E999 是什么报警？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<template id="Q24-no_semantic" data-tag="应拒答"><article><b>关闭语义路由</b>　正确拒答　1 组检索<p>拒答题或离线摘录</p><details><summary>查看改写和实际检索分组</summary><p>改写或沿用的提问　E999 是什么报警？</p><ol><li>E999 是什么报警？　·　当前　·　0 份候选资料</li></ol></details><div class="answer"><p>当前范围内没有找到足够的资料。请核对型号、版本或补充关键词。</p>
+</div></article></template>
+<footer>评测快照 f88180f　·　Qwen3.5:4B　·　BGE-M3　·　BGE-Reranker-v2-m3　·　每组一次运行</footer>
+  </main>
+</body>
+</html>

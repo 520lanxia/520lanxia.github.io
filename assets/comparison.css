@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f6f9ff;
+  color: #122342;
+  font: 15px/1.7 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+header { position: sticky; top: 0; z-index: 2; background: white; border-bottom: 1px solid #dfe7f4; }
+main, .top { width: min(1080px, 92%); margin: auto; }
+.top, .top a { display: flex; align-items: center; gap: 8px; }
+.top { justify-content: space-between; height: 64px; }
+.top a { font-weight: 600; text-decoration: none; min-height: 44px; }
+.brand { color: inherit; font-size: 18px; }
+.back { font-size: 14px; }
+a, summary:hover, summary:focus-visible { color: #234fec; }
+a:hover { color: #1238b2; }
+:focus-visible { outline: 3px solid #234fec; outline-offset: 3px; }
+main { padding: 32px 0 64px; }
+h1 { font-size: clamp(26px, 4vw, 36px); line-height: 1.35; margin: 0; }
+h2 { font-size: 20px; margin: 26px 0 12px; }
+h2 small, summary small { font-weight: 400; }
+p { margin: 6px 0 12px; color: #465974; }
+small, footer { color: #546785; font-size: 13px; }
+section, details.group { padding: 18px 22px; background: white; border: 1px solid #dfe7f4; border-radius: 14px; margin: 12px 0; }
+.stats, .bars { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: white; border: 1px solid #dfe7f4; border-radius: 14px; }
+.stats section { margin: 0; border: 0; border-radius: 0; background: none; }
+.stats section + section { border-left: 1px solid #e2ebfa; }
+.stats b { display: block; font-size: 32px; line-height: 1.55; }
+aside { margin: 14px 0; padding: 12px 18px; border-left: 3px solid #5480ff; background: #eaf1ff; color: #294678; }
+.bars strong { float: right; }
+progress { display: block; appearance: none; width: 100%; height: 8px; margin: 7px 0 14px; border: 0; background: #eaf0f8; border-radius: 8px; overflow: hidden; }
+progress::-webkit-progress-bar { background: #eaf0f8; }
+progress::-webkit-progress-value { background: #345def; border-radius: 8px; }
+progress::-moz-progress-bar { background: #345def; border-radius: 8px; }
+.scroll, .answer { overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+th, td { padding: 10px; text-align: right; border-bottom: 1px solid #e5ebf5; }
+th:first-child, td:first-child { text-align: left; }
+th { color: #52647c; }
+.group td:first-child, .group th:first-child { position: sticky; left: 0; background: white; }
+.group tbody tr:first-child, .group tbody tr:first-child td { background: #eff5ff; color: #1f4ac0; font-weight: 600; }
+summary { cursor: pointer; font-weight: 600; }
+summary small { float: right; }
+.group > summary { font-size: 18px; }
+details[open] > summary { margin-bottom: 12px; }
+nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+select { font: inherit; padding: 8px 12px; color: #183b80; border: 1px solid #cedaf2; border-radius: 8px; background: white; }
+[data-key] { scroll-margin-top: 80px; overflow-wrap: anywhere; }
+[data-key]:target { border-color: #7594fc; }
+[data-tag="证据齐全"] { color: #087961; }
+[data-tag="证据未找齐"] { color: #9e5207; }
+article { padding: 15px; background: #f5f8ff; border-radius: 8px; }
+article summary { color: #214faa; font-size: 14px; margin: 5px 0; }
+article h1, article h2, article h3 { font-size: 16px; margin: 9px 0; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.answer { padding: 12px 15px; background: white; margin-top: 15px; }
+.answer p { color: inherit; }
+.answer blockquote { margin-inline: 12px; }
+footer { margin-top: 24px; }
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats section:nth-child(3) { border-left: 0; }
+  .stats section:nth-child(n+3) { border-top: 1px solid #e2ebfa; }
+}
+@media (max-width: 700px) {
+  main { padding-top: 24px; }
+  .bars { grid-template-columns: 1fr; gap: 4px; }
+  section, details.group, article, .answer { padding: 12px; }
+  .stats b { font-size: 26px; }
+  .stats section, nav { font-size: 14px; }
+  summary small { float: none; display: block; }
+  .group > summary small { display: none; }
+  nav select { flex: 1; min-width: 0; padding-inline: 6px; }
+  nav small { width: 100%; }
+}
+h1 + p span { white-space: nowrap; }
+h1 + p span::before { content: "　·　"; }
+@media (max-width: 550px) {
+  h1 + p span { display: block; }
+  h1 + p span::before { content: none; }
+}
